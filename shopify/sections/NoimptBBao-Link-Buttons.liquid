@@ -1,0 +1,184 @@
+{% comment %}
+--------------------------------------------
+NoimptCzh Link Buttons
+PC端背景通铺圆盘按钮，移动端下拉选择器保持原样
+PC/移动端颜色和粗细可独立控制
+--------------------------------------------
+{% endcomment %}
+
+<section class="noimptczh-link-buttons">
+  <div class="link-buttons__wrapper pc-buttons">
+    {% for block in section.blocks %}
+      <a 
+        href="{{ block.settings.button_link }}" 
+        class="link-button"
+        data-index="{{ forloop.index0 }}"
+        {% if block.settings.open_new_tab %} target="_blank" {% endif %}
+      >
+        {{ block.settings.button_label }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- 移动端下拉 -->
+  <select class="mobile-buttons">
+    {% for block in section.blocks %}
+      <option value="{{ block.settings.button_link }}">{{ block.settings.button_label }}</option>
+    {% endfor %}
+  </select>
+</section>
+
+<style>
+/* 通用样式 */
+.noimptczh-link-buttons {
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+}
+
+/* PC端样式 */
+@media(min-width: 769px) {
+  .noimptczh-link-buttons {
+    background-color: {{ section.settings.pc_bg_color }};
+    text-align: center;
+  }
+
+  .link-buttons__wrapper.pc-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .link-button {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    color: {{ section.settings.pc_text_color }};
+    background-color: {{ section.settings.pc_button_bg }};
+    border: 1.5px solid {{ section.settings.pc_border_color }};
+
+    /* 修复字体粗细判断 */
+    font-weight: {% if section.settings.pc_font_bold %}700{% else %}400{% endif %};
+  }
+
+  .link-button.active {
+    color: {{ section.settings.pc_active_text_color }};
+    background-color: {{ section.settings.pc_active_bg_color }};
+    border-color: {{ section.settings.pc_active_border_color }};
+
+    /* 激活按钮同样根据设置加粗 */
+    font-weight: {% if section.settings.pc_font_bold %}700{% else %}400{% endif %};
+  }
+
+  .link-button:hover {
+    opacity: 0.85;
+  }
+
+  .mobile-buttons {
+    display: none;
+  }
+}
+
+/* 移动端样式 */
+@media(max-width: 768px) {
+  .noimptczh-link-buttons {
+    background-color: transparent;
+    text-align: center;
+  }
+
+  .link-buttons__wrapper.pc-buttons {
+    display: none;
+  }
+
+  .mobile-buttons {
+    display: block;
+    width: 90%;
+    margin: 0 auto;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 1.5px solid {{ section.settings.mobile_border_color }};
+    color: {{ section.settings.mobile_text_color }};
+    background-color: {{ section.settings.mobile_bg_color }};
+    font-weight: {% if section.settings.mobile_font_bold %}700{% else %}400{% endif %};
+  }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const buttons = document.querySelectorAll('.noimptczh-link-buttons .link-button');
+  const select = document.querySelector('.noimptczh-link-buttons .mobile-buttons');
+  const currentUrl = window.location.href;
+
+  // PC端激活
+  buttons.forEach(btn => {
+    if(currentUrl.includes(btn.getAttribute('href'))) {
+      btn.classList.add('active');
+    }
+  });
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      buttons.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // 移动端下拉跳转 + 激活显示
+  if(select) {
+    for(let i=0;i<select.options.length;i++){
+      if(currentUrl.includes(select.options[i].value)){
+        select.selectedIndex = i;
+        break;
+      }
+    }
+
+    select.addEventListener('change', function() {
+      if(this.value) window.location.href = this.value;
+    });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "NoimptBBao Link Buttons",
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "上边距", "min":0, "max":200, "step":5, "default":40 },
+    { "type": "range", "id": "padding_bottom", "label": "下边距", "min":0, "max":200, "step":5, "default":40 },
+
+    { "type": "color", "id": "pc_text_color", "label": "PC按钮文字颜色", "default": "#222222" },
+    { "type": "color", "id": "pc_button_bg", "label": "PC按钮背景颜色", "default": "#FFFFFF" },
+    { "type": "color", "id": "pc_border_color", "label": "PC按钮边框颜色", "default": "#222222" },
+    { "type": "color", "id": "pc_active_text_color", "label": "PC激活文字颜色", "default": "#FFFFFF" },
+    { "type": "color", "id": "pc_active_bg_color", "label": "PC激活按钮背景", "default": "#222222" },
+    { "type": "color", "id": "pc_active_border_color", "label": "PC激活边框颜色", "default": "#222222" },
+    { "type": "color", "id": "pc_bg_color", "label": "PC端背景颜色", "default": "#FFFFFF" },
+    { "type": "checkbox", "id": "pc_font_bold", "label": "PC按钮文字加粗", "default": true },
+
+    { "type": "color", "id": "mobile_text_color", "label": "移动端文字颜色", "default": "#222222" },
+    { "type": "color", "id": "mobile_bg_color", "label": "移动端背景颜色", "default": "#FFFFFF" },
+    { "type": "color", "id": "mobile_border_color", "label": "移动端边框颜色", "default": "#222222" },
+    { "type": "checkbox", "id": "mobile_font_bold", "label": "移动端文字加粗", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "button",
+      "name": "按钮",
+      "settings": [
+        { "type": "text", "id": "button_label", "label": "按钮名称", "default": "Learn More" },
+        { "type": "url", "id": "button_link", "label": "按钮链接" },
+        { "type": "checkbox", "id": "open_new_tab", "label": "在新标签页中打开", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "NoimptBBao Link Buttons", "category": "Custom Sections" }
+  ]
+}
+{% endschema %}

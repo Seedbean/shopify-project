@@ -1,0 +1,1423 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --section-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --section-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --section-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --section-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --section-margin-top-mobile: {{ section.settings.margin_top_mobile }}px;
+    --section-margin-bottom-mobile: {{ section.settings.margin_bottom_mobile }}px;
+    --section-margin-top-desktop: {{ section.settings.margin_top_desktop }}px;
+    --section-margin-bottom-desktop: {{ section.settings.margin_bottom_desktop }}px;
+    --background-color: {{ section.settings.background_color | default: '#111111' }};
+    --card-bg-color: {{ section.settings.card_bg_color | default: '#ffffff' }};
+    --card-bg-opacity: {{ section.settings.card_bg_opacity | default: 100 | divided_by: 100.0 }};
+    --card-border-radius: {{ section.settings.card_border_radius_mobile }}px;
+    --title-color: {{ section.settings.title_color | default: '#ffffff' }};
+    --description-color: {{ section.settings.description_color | default: '#ffffff' }};
+    --quote-color: {{ section.settings.quote_color | default: '#1a1a1a' }};
+    --source-color: {{ section.settings.source_color | default: '#666666' }};
+    --button-bg-color: {{ section.settings.button_bg_color | default: '#e64511' }};
+    --button-text-color: {{ section.settings.button_text_color | default: '#ffffff' }};
+    --marquee-speed: {{ section.settings.marquee_speed | default: 30 }}s;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      --card-border-radius: {{ section.settings.card_border_radius_desktop }}px;
+    }
+  }
+
+  {%- unless section.settings.show_on_mobile -%}
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} {
+        display: none;
+      }
+    }
+  {%- endunless -%}
+
+  {%- unless section.settings.show_on_desktop -%}
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        display: none;
+      }
+    }
+  {%- endunless -%}
+
+  .pr-banner-{{ section.id }} {
+    position: relative;
+    padding-top: var(--section-padding-top-mobile);
+    padding-bottom: var(--section-padding-bottom-mobile);
+    margin-top: var(--section-margin-top-mobile);
+    margin-bottom: var(--section-margin-bottom-mobile);
+    overflow: hidden;
+    min-height: {{ section.settings.min_height_mobile }}px;
+    background: var(--background-color);
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }} {
+      padding-top: var(--section-padding-top-desktop);
+      padding-bottom: var(--section-padding-bottom-desktop);
+      margin-top: var(--section-margin-top-desktop);
+      margin-bottom: var(--section-margin-bottom-desktop);
+      min-height: {{ section.settings.min_height_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: var(--background-color);
+  }
+
+  .pr-banner-{{ section.id }}__background picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .pr-banner-{{ section.id }}__background img,
+  .pr-banner-{{ section.id }}__background video,
+  .pr-banner-{{ section.id }}__background .pr-banner-{{ section.id }}__bg-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: {{ section.settings.bg_position_mobile }};
+  }
+
+  .pr-banner-{{ section.id }}__background video,
+  .pr-banner-{{ section.id }}__background .pr-banner-{{ section.id }}__bg-video {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pr-banner-{{ section.id }}__bg-video--mobile {
+    display: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__background img,
+    .pr-banner-{{ section.id }}__background video,
+    .pr-banner-{{ section.id }}__background .pr-banner-{{ section.id }}__bg-video {
+      object-position: {{ section.settings.bg_position_desktop }};
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .pr-banner-{{ section.id }}__bg-video--desktop-has-mobile {
+      display: none !important;
+    }
+
+    .pr-banner-{{ section.id }}__bg-video--mobile {
+      display: block !important;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+  }
+
+  .pr-banner-{{ section.id }}__container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    height: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__container {
+      flex-direction: row;
+      align-items: center;
+      gap: 40px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__content {
+    flex-shrink: 0;
+    padding: 0 20px;
+    text-align: {{ section.settings.content_alignment_mobile }};
+    max-width: 100%;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__content {
+      width: {{ section.settings.content_width_desktop }}%;
+      max-width: {{ section.settings.content_max_width_desktop }}px;
+      padding: 0 0 0 {{ section.settings.content_padding_left_desktop }}px;
+      text-align: {{ section.settings.content_alignment_desktop }};
+    }
+  }
+
+  .pr-banner-{{ section.id }}__title {
+    font-size: {{ section.settings.title_font_size_mobile }}px;
+    font-weight: {{ section.settings.title_font_weight }};
+    line-height: 1.2;
+    color: var(--title-color);
+    margin: 0 0 {{ section.settings.title_margin_bottom_mobile }}px 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__title {
+      font-size: {{ section.settings.title_font_size_desktop }}px;
+      margin-bottom: {{ section.settings.title_margin_bottom_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__description {
+    font-size: {{ section.settings.description_font_size_mobile }}px;
+    line-height: 1.6;
+    color: var(--description-color);
+    margin: 0 0 {{ section.settings.description_margin_bottom_mobile }}px 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__description {
+      font-size: {{ section.settings.description_font_size_desktop }}px;
+      margin-bottom: {{ section.settings.description_margin_bottom_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: {{ section.settings.button_padding_y_mobile }}px {{ section.settings.button_padding_x_mobile }}px;
+    font-size: {{ section.settings.button_font_size_mobile }}px;
+    font-weight: 500;
+    color: var(--button-text-color);
+    background-color: var(--button-bg-color);
+    border: none;
+    border-radius: {{ section.settings.button_border_radius }}px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__button {
+      padding: {{ section.settings.button_padding_y_desktop }}px {{ section.settings.button_padding_x_desktop }}px;
+      font-size: {{ section.settings.button_font_size_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  .pr-banner-{{ section.id }}__marquee-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .pr-banner-{{ section.id }}__marquee {
+    display: flex;
+    gap: {{ section.settings.card_gap_mobile }}px;
+    animation: marquee-{{ section.id }} var(--marquee-speed) linear infinite;
+    width: max-content;
+    will-change: transform;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__marquee {
+      gap: {{ section.settings.card_gap_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-{{ section.id }} {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .pr-banner-{{ section.id }}__card {
+    flex-shrink: 0;
+    width: {{ section.settings.card_width_mobile }}px;
+    min-height: {{ section.settings.card_min_height_mobile }}px;
+    background: var(--card-bg-color);
+    opacity: var(--card-bg-opacity);
+    border-radius: var(--card-border-radius);
+    padding: {{ section.settings.card_padding_mobile }}px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__card {
+      width: {{ section.settings.card_width_desktop }}px;
+      min-height: {{ section.settings.card_min_height_desktop }}px;
+      padding: {{ section.settings.card_padding_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__card-quote {
+    font-size: {{ section.settings.quote_font_size_mobile }}px;
+    font-weight: {{ section.settings.quote_font_weight }};
+    line-height: 1.3;
+    color: var(--quote-color);
+    text-align: center;
+    margin: 0 0 16px 0;
+    text-transform: {{ section.settings.quote_text_transform }};
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__card-quote {
+      font-size: {{ section.settings.quote_font_size_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__card-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    margin: 16px 0;
+  }
+
+  .pr-banner-{{ section.id }}__card-logo img {
+    max-width: 100%;
+    max-height: {{ section.settings.logo_max_height_mobile }}px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__card-logo img {
+      max-height: {{ section.settings.logo_max_height_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__card-source {
+    font-size: {{ section.settings.source_font_size_mobile }}px;
+    line-height: 1.4;
+    color: var(--source-color);
+    text-align: center;
+    margin: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pr-banner-{{ section.id }}__card-source {
+      font-size: {{ section.settings.source_font_size_desktop }}px;
+    }
+  }
+
+  .pr-banner-{{ section.id }}__card-source sup,
+  .pr-banner-{{ section.id }}__card-quote sup {
+    font-size: 0.7em;
+    vertical-align: super;
+  }
+
+  .pr-banner-{{ section.id }}__marquee-wrapper::before,
+  .pr-banner-{{ section.id }}__marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 2;
+    pointer-events: none;
+    display: {% if section.settings.show_fade_edges %}block{% else %}none{% endif %};
+  }
+
+  .pr-banner-{{ section.id }}__marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+  }
+
+  .pr-banner-{{ section.id }}__marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, rgba(0,0,0,0.3), transparent);
+  }
+</style>
+
+<section class="pr-banner-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+  <div class="pr-banner-{{ section.id }}__background">
+    {%- assign bg_type = section.settings.background_type | default: 'image' -%}
+
+    {%- if bg_type == 'video' -%}
+      {%- assign main_video = section.settings.background_video -%}
+
+      {%- if main_video == blank and section.settings.background_video_mobile != blank -%}
+        {%- assign main_video = section.settings.background_video_mobile -%}
+      {%- endif -%}
+
+      {%- capture desktop_video_class -%}pr-banner-{{ section.id }}__bg-video pr-banner-{{ section.id }}__bg-video--desktop-has-mobile{%- endcapture -%}
+      {%- capture mobile_video_class -%}pr-banner-{{ section.id }}__bg-video pr-banner-{{ section.id }}__bg-video--mobile{%- endcapture -%}
+      {%- capture single_video_class -%}pr-banner-{{ section.id }}__bg-video{%- endcapture -%}
+
+      {%- if main_video != blank -%}
+        {%- if section.settings.background_video != blank and section.settings.background_video_mobile != blank -%}
+          {{
+            section.settings.background_video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: desktop_video_class
+          }}
+
+          {{
+            section.settings.background_video_mobile
+            | video_tag:
+              image_size: '750x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: mobile_video_class
+          }}
+        {%- else -%}
+          {{
+            main_video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: single_video_class
+          }}
+        {%- endif -%}
+
+      {%- elsif section.settings.background_image != blank -%}
+        {%- if section.settings.background_image_mobile != blank -%}
+          <picture>
+            <source media="(min-width: 750px)" srcset="{{ section.settings.background_image | image_url: width: 1920 }}">
+            <img
+              src="{{ section.settings.background_image_mobile | image_url: width: 750 }}"
+              alt="{{ section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ section.settings.background_image_mobile.width }}"
+              height="{{ section.settings.background_image_mobile.height }}"
+            >
+          </picture>
+        {%- else -%}
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1920 }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ section.settings.background_image.width }}"
+            height="{{ section.settings.background_image.height }}"
+          >
+        {%- endif -%}
+      {%- endif -%}
+
+    {%- elsif bg_type == 'image' -%}
+      {%- if section.settings.background_image != blank -%}
+        {%- if section.settings.background_image_mobile != blank -%}
+          <picture>
+            <source media="(min-width: 750px)" srcset="{{ section.settings.background_image | image_url: width: 1920 }}">
+            <img
+              src="{{ section.settings.background_image_mobile | image_url: width: 750 }}"
+              alt="{{ section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ section.settings.background_image_mobile.width }}"
+              height="{{ section.settings.background_image_mobile.height }}"
+            >
+          </picture>
+        {%- else -%}
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1920 }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ section.settings.background_image.width }}"
+            height="{{ section.settings.background_image.height }}"
+          >
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if section.settings.overlay_opacity > 0 -%}
+      <div class="pr-banner-{{ section.id }}__overlay"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="pr-banner-{{ section.id }}__container page-width">
+    <div class="pr-banner-{{ section.id }}__content">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pr-banner-{{ section.id }}__title">
+          {{ section.settings.heading }}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="pr-banner-{{ section.id }}__description">
+          {{ section.settings.description }}
+        </p>
+      {%- endif -%}
+
+      {%- if section.settings.button_text != blank -%}
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="pr-banner-{{ section.id }}__button"
+          {%- if section.settings.button_new_window -%} target="_blank" rel="noopener noreferrer"{%- endif -%}
+        >
+          {{ section.settings.button_text }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="pr-banner-{{ section.id }}__marquee-wrapper">
+        <div class="pr-banner-{{ section.id }}__marquee">
+          {%- for block in section.blocks -%}
+            <div class="pr-banner-{{ section.id }}__card" {{ block.shopify_attributes }}>
+              {%- if block.settings.quote != blank -%}
+                <p class="pr-banner-{{ section.id }}__card-quote">
+                  {%- if block.settings.show_quote_marks -%}"{%- endif -%}{{ block.settings.quote }}{%- if block.settings.show_quote_marks -%}"{%- endif -%}
+                  {%- if block.settings.quote_superscript != blank -%}
+                    <sup>{{ block.settings.quote_superscript }}</sup>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+
+              {%- if block.settings.logo != blank -%}
+                <div class="pr-banner-{{ section.id }}__card-logo">
+                  <img
+                    src="{{ block.settings.logo | image_url: width: 400 }}"
+                    alt="{{ block.settings.logo_alt | default: block.settings.quote | escape }}"
+                    loading="lazy"
+                    width="{{ block.settings.logo.width }}"
+                    height="{{ block.settings.logo.height }}"
+                  >
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.source != blank -%}
+                <p class="pr-banner-{{ section.id }}__card-source">
+                  {{ block.settings.source }}
+                  {%- if block.settings.source_superscript != blank -%}
+                    <sup>{{ block.settings.source_superscript }}</sup>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+
+          {%- for block in section.blocks -%}
+            <div class="pr-banner-{{ section.id }}__card" aria-hidden="true">
+              {%- if block.settings.quote != blank -%}
+                <p class="pr-banner-{{ section.id }}__card-quote">
+                  {%- if block.settings.show_quote_marks -%}"{%- endif -%}{{ block.settings.quote }}{%- if block.settings.show_quote_marks -%}"{%- endif -%}
+                  {%- if block.settings.quote_superscript != blank -%}
+                    <sup>{{ block.settings.quote_superscript }}</sup>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+
+              {%- if block.settings.logo != blank -%}
+                <div class="pr-banner-{{ section.id }}__card-logo">
+                  <img
+                    src="{{ block.settings.logo | image_url: width: 400 }}"
+                    alt="{{ block.settings.logo_alt | default: block.settings.quote | escape }}"
+                    loading="lazy"
+                    width="{{ block.settings.logo.width }}"
+                    height="{{ block.settings.logo.height }}"
+                  >
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.source != blank -%}
+                <p class="pr-banner-{{ section.id }}__card-source">
+                  {{ block.settings.source }}
+                  {%- if block.settings.source_superscript != blank -%}
+                    <sup>{{ block.settings.source_superscript }}</sup>
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "NoimptCzh PR Banner 2.0",
+  "tag": "section",
+  "class": "noimptczh-pr-banner-2",
+  "settings": [
+    {
+      "type": "header",
+      "content": "内容设置"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "标题",
+      "default": "Awards and Recognition"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "描述文字",
+      "default": "Our efforts on R&D and sustainability are globally recognized."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "View more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_window",
+      "label": "新窗口打开",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "背景设置"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "背景类型",
+      "options": [
+        {
+          "value": "image",
+          "label": "图片"
+        },
+        {
+          "value": "video",
+          "label": "视频"
+        },
+        {
+          "value": "color",
+          "label": "纯色"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景纯色",
+      "default": "#111111",
+      "info": "选择纯色背景时使用；图片/视频为空时也会作为底色"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "背景图片（桌面端）"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "背景图片（移动端）",
+      "info": "留空则使用桌面端图片"
+    },
+    {
+      "type": "video",
+      "id": "background_video",
+      "label": "背景视频（桌面端）"
+    },
+    {
+      "type": "video",
+      "id": "background_video_mobile",
+      "label": "背景视频（移动端）",
+      "info": "留空则使用桌面端视频"
+    },
+    {
+      "type": "select",
+      "id": "bg_position_desktop",
+      "label": "背景位置（桌面端）",
+      "options": [
+        { "value": "top left", "label": "左上" },
+        { "value": "top center", "label": "上中" },
+        { "value": "top right", "label": "右上" },
+        { "value": "center left", "label": "左中" },
+        { "value": "center center", "label": "居中" },
+        { "value": "center right", "label": "右中" },
+        { "value": "bottom left", "label": "左下" },
+        { "value": "bottom center", "label": "下中" },
+        { "value": "bottom right", "label": "右下" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "bg_position_mobile",
+      "label": "背景位置（移动端）",
+      "options": [
+        { "value": "top left", "label": "左上" },
+        { "value": "top center", "label": "上中" },
+        { "value": "top right", "label": "右上" },
+        { "value": "center left", "label": "左中" },
+        { "value": "center center", "label": "居中" },
+        { "value": "center right", "label": "右中" },
+        { "value": "bottom left", "label": "左下" },
+        { "value": "bottom center", "label": "下中" },
+        { "value": "bottom right", "label": "右下" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "遮罩颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "遮罩透明度",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "标题样式"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "标题字号（移动端）",
+      "min": 18,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "标题字号（桌面端）",
+      "min": 24,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "title_font_weight",
+      "label": "标题字重",
+      "min": 300,
+      "max": 900,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "标题颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "title_margin_bottom_mobile",
+      "label": "标题下间距（移动端）",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "title_margin_bottom_desktop",
+      "label": "标题下间距（桌面端）",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "描述文字样式"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "描述字号（移动端）",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "描述字号（桌面端）",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "描述文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "description_margin_bottom_mobile",
+      "label": "描述下间距（移动端）",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "description_margin_bottom_desktop",
+      "label": "描述下间距（桌面端）",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "按钮样式"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景色",
+      "default": "#e64511"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "按钮圆角",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_mobile",
+      "label": "按钮字号（移动端）",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_font_size_desktop",
+      "label": "按钮字号（桌面端）",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_x_mobile",
+      "label": "按钮左右内边距（移动端）",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_padding_x_desktop",
+      "label": "按钮左右内边距（桌面端）",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "button_padding_y_mobile",
+      "label": "按钮上下内边距（移动端）",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_y_desktop",
+      "label": "按钮上下内边距（桌面端）",
+      "min": 10,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "内容区域布局"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_mobile",
+      "label": "内容对齐（移动端）",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment_desktop",
+      "label": "内容对齐（桌面端）",
+      "options": [
+        { "value": "left", "label": "左对齐" },
+        { "value": "center", "label": "居中" },
+        { "value": "right", "label": "右对齐" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "content_width_desktop",
+      "label": "内容区域宽度（桌面端）",
+      "min": 20,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "content_max_width_desktop",
+      "label": "内容区域最大宽度（桌面端）",
+      "min": 200,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "content_padding_left_desktop",
+      "label": "内容区域左内边距（桌面端）",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "走马灯设置"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "label": "滚动速度",
+      "info": "数值越大滚动越慢",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "show_fade_edges",
+      "label": "显示边缘渐隐效果",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "卡片样式"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "卡片背景色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_bg_opacity",
+      "label": "卡片透明度",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_mobile",
+      "label": "卡片圆角（移动端）",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius_desktop",
+      "label": "卡片圆角（桌面端）",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "卡片宽度（移动端）",
+      "min": 200,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "range",
+      "id": "card_width_desktop",
+      "label": "卡片宽度（桌面端）",
+      "min": 240,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "card_min_height_mobile",
+      "label": "卡片最小高度（移动端）",
+      "min": 200,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "card_min_height_desktop",
+      "label": "卡片最小高度（桌面端）",
+      "min": 250,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "卡片内边距（移动端）",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "卡片内边距（桌面端）",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_gap_mobile",
+      "label": "卡片间距（移动端）",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_gap_desktop",
+      "label": "卡片间距（桌面端）",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "引用文字样式"
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size_mobile",
+      "label": "引用字号（移动端）",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size_desktop",
+      "label": "引用字号（桌面端）",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "quote_font_weight",
+      "label": "引用字重",
+      "min": 400,
+      "max": 800,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "select",
+      "id": "quote_text_transform",
+      "label": "引用文字大小写",
+      "options": [
+        { "value": "none", "label": "默认" },
+        { "value": "uppercase", "label": "全大写" },
+        { "value": "capitalize", "label": "首字母大写" }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "引用文字颜色",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Logo 设置"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_height_mobile",
+      "label": "Logo 最大高度（移动端）",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "logo_max_height_desktop",
+      "label": "Logo 最大高度（桌面端）",
+      "min": 50,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "来源文字样式"
+    },
+    {
+      "type": "range",
+      "id": "source_font_size_mobile",
+      "label": "来源字号（移动端）",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "source_font_size_desktop",
+      "label": "来源字号（桌面端）",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "source_color",
+      "label": "来源文字颜色",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "区域高度"
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "最小高度（移动端）",
+      "min": 300,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "label": "最小高度（桌面端）",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "间距设置 - 移动端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Mobile)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom (Mobile)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "间距设置 - 桌面端"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom (Desktop)",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Top (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Margin Bottom (Desktop)",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "响应式显示控制"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "在移动端显示",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "在桌面端显示",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review_card",
+      "name": "PR 卡片",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "引用文字/奖项标题",
+          "default": "YOUR SOLAR PANELS COULD MOVE AROUND LIKE A ROBOT"
+        },
+        {
+          "type": "text",
+          "id": "quote_superscript",
+          "label": "引用文字上标"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quote_marks",
+          "label": "显示引号",
+          "default": true
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "品牌/奖项 Logo"
+        },
+        {
+          "type": "text",
+          "id": "logo_alt",
+          "label": "Logo 替代文本"
+        },
+        {
+          "type": "textarea",
+          "id": "source",
+          "label": "来源引用",
+          "default": "Jeff Wilser. \"Mobile Solar Power - Jackery Solar Mars Bot\". TIME, October 24, 2023."
+        },
+        {
+          "type": "text",
+          "id": "source_superscript",
+          "label": "来源上标"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NoimptCzh PR Banner 2.0",
+      "category": "PR & Reviews",
+      "blocks": [
+        {
+          "type": "review_card",
+          "settings": {
+            "quote": "THE APPLE OF PORTABLE POWER DEVICES",
+            "show_quote_marks": true,
+            "source": "The Apple of Portable Power Devices, November 7, 2022.",
+            "source_superscript": "3"
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "quote": "YOUR SOLAR PANELS COULD MOVE AROUND LIKE A ROBOT",
+            "quote_superscript": "2",
+            "show_quote_marks": true,
+            "source": "Jeff Wilser. \"Mobile Solar Power - Jackery Solar Mars Bot\". TIME, October 24, 2023.",
+            "source_superscript": "4"
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "quote": "SEAL SUSTAINABLE PRODUCT AWARD SOLAR GENERATOR 1000 V2",
+            "show_quote_marks": false,
+            "source": "Jackery Solar Generator 1000 v2 - Seal Sustainable Product Award for 2024",
+            "source_superscript": "5"
+          }
+        },
+        {
+          "type": "review_card",
+          "settings": {
+            "quote": "CONSECUTIVE iF DESIGN WINNER",
+            "show_quote_marks": false,
+            "source": "Jackery has won for consecutive years for design excellence, the 'Oscars' of design."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,320 @@
+.subscription-drawer-button {
+  width: var(--sp-12);
+  height: var(--sp-12);
+  color: currentColor;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.subscription-drawer-button:hover {
+  color: #e66f83;
+  transform: translateY(-1px);
+}
+
+.subscription-drawer-button .icon-subscription {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+
+.subscription-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+}
+
+.subscription-modal.is-open {
+  display: block;
+}
+
+.subscription-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 18, 20, 0.42);
+  backdrop-filter: blur(10px);
+}
+
+.subscription-modal__dialog {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1180px, calc(100vw - 40px));
+  max-height: calc(100vh - 28px);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  border: 1px solid rgba(240, 198, 205, 0.9);
+  border-radius: 8px;
+  background: #fff9fb;
+  color: #1f1a1b;
+  box-shadow: 0 28px 90px rgba(75, 42, 49, 0.24);
+}
+
+.subscription-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 30px 16px;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 216, 224, 0.86), transparent 36%),
+    linear-gradient(135deg, #fff, #fff1f5 72%, #fde4eb);
+}
+
+.subscription-modal__heading {
+  max-width: 720px;
+}
+
+.subscription-modal__eyebrow {
+  margin: 0 0 6px;
+  color: #d76376;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.subscription-modal__title {
+  margin: 0;
+  color: #171314;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.subscription-modal__intro {
+  max-width: 640px;
+  margin: 10px 0 0;
+  color: rgba(31, 26, 27, 0.72);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.subscription-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(226, 134, 148, 0.36);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1f1a1b;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.subscription-modal__close:hover {
+  transform: rotate(6deg);
+  border-color: rgba(226, 134, 148, 0.62);
+  background: #fff;
+}
+
+.subscription-modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.subscription-modal__body {
+  overflow: visible;
+  padding: 18px 30px 24px;
+}
+
+.subscription-modal__plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.subscription-plan {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(232, 174, 184, 0.6);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 38px rgba(105, 71, 78, 0.08);
+}
+
+.subscription-plan--featured {
+  border-color: #e66f83;
+  box-shadow: 0 20px 54px rgba(230, 111, 131, 0.18);
+}
+
+.subscription-plan__badge {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  z-index: 1;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #1f1a1b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.subscription-plan__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 104px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(145deg, #fff4f7, #fff);
+}
+
+.subscription-plan--featured .subscription-plan__top {
+  padding-top: 34px;
+  background: linear-gradient(145deg, #ffe4eb, #fff7f9);
+}
+
+.subscription-plan__name {
+  display: block;
+  margin-bottom: 8px;
+  color: #1f1a1b;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.subscription-plan__tagline {
+  max-width: 210px;
+  margin: 0;
+  color: rgba(31, 26, 27, 0.62);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.subscription-plan__price {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 7px 11px;
+  border: 1px solid rgba(230, 111, 131, 0.24);
+  border-radius: 999px;
+  background: #e66f83;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(230, 111, 131, 0.22);
+}
+
+.subscription-plan__content {
+  flex: 1 1 auto;
+  padding: 16px 18px 14px;
+  font-size: 12px;
+  line-height: 1.38;
+}
+
+.subscription-plan__content h3 {
+  margin: 0 0 8px;
+  color: #d76376;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.subscription-plan__content ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subscription-plan__content li {
+  position: relative;
+  padding-left: 16px;
+  color: rgba(31, 26, 27, 0.82);
+}
+
+.subscription-plan__content li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e66f83;
+}
+
+.subscription-plan__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0 18px 16px;
+  border: 1px solid #1f1a1b;
+  border-radius: 999px;
+  background: #1f1a1b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.subscription-plan__button:hover {
+  transform: translateY(-1px);
+  background: #e66f83;
+  border-color: #e66f83;
+  color: #fff;
+}
+
+body.subscription-modal-open {
+  overflow: hidden;
+}
+
+@media screen and (max-width: 1099px) {
+  .subscription-modal__plans {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-modal__dialog {
+    width: min(760px, calc(100vw - 28px));
+    max-height: calc(100vh - 28px);
+    overflow: auto;
+  }
+
+  .subscription-plan__top {
+    min-height: auto;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .subscription-drawer-button {
+    width: var(--sp-10);
+    height: var(--sp-10);
+  }
+
+  .subscription-modal__dialog {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    transform: none;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .subscription-modal__header {
+    padding: 22px 18px 18px;
+  }
+
+  .subscription-modal__title {
+    font-size: 36px;
+  }
+
+  .subscription-modal__intro {
+    font-size: 14px;
+  }
+
+  .subscription-modal__body {
+    padding: 18px;
+  }
+}

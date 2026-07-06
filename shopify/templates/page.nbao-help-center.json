@@ -1,0 +1,284 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_with_text_overlay_4d3WWW": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "breadcrumb_eJDWXY": {
+          "type": "breadcrumb",
+          "settings": {}
+        },
+        "heading_fC64rD": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Help Center</strong>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "highlighted_reveal": false
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb_eJDWXY",
+        "heading_fC64rD"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "transparent_header": false,
+        "image": "shopify://shop_images/Help_Center-Banner-PC.png",
+        "image_height": "adapt",
+        "content_width": "small",
+        "content_position": "md:items-center md:justify-start",
+        "text_alignment": "left",
+        "image_mobile": "shopify://shop_images/Help_Center-Banner-M.png",
+        "image_height_mobile": "adapt",
+        "content_position_mobile": "items-center justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "overlay_opacity": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "empty_space_bRaEjB": {
+      "type": "empty-space",
+      "name": "t:sections.empty-space.name",
+      "settings": {
+        "desktop_height": 80,
+        "mobile_height": 40,
+        "color_background": "",
+        "gradient_background": ""
+      }
+    },
+    "noimpt_b_bao_file_row_inrQBm": {
+      "type": "NoimptBBao-File-Row",
+      "blocks": {
+        "manual_YNTHgr": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Shipping Policy",
+            "pdf_url": "shopify://pages/shipping-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_MgE9yQ": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Return Policy",
+            "pdf_url": "shopify://pages/return-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_JPiKrg": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Refund Policy",
+            "pdf_url": "shopify://pages/refund-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_VMJRw8": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Privacy Policy",
+            "pdf_url": "shopify://pages/privacy-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_ihAjaz": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Cookie Policy",
+            "pdf_url": "shopify://pages/cookies-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_iR7P7a": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Terms of Service",
+            "pdf_url": "shopify://pages/terms-of-service",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_THB649": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Subscription Policy",
+            "pdf_url": "shopify://pages/subscription-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_QE4TNM": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Cancellation Policy",
+            "pdf_url": "shopify://pages/cancellation-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_qLQY3J": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Payment & Billing Policy",
+            "pdf_url": "shopify://pages/payment-billing-policy",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        },
+        "manual_zjzF4h": {
+          "type": "manual",
+          "settings": {
+            "manual_title": "Claims Disclaimer",
+            "pdf_url": "shopify://pages/claims-disclaimer",
+            "manual_icon": "shopify://shop_images/Users_Guides.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "manual_YNTHgr",
+        "manual_MgE9yQ",
+        "manual_JPiKrg",
+        "manual_VMJRw8",
+        "manual_ihAjaz",
+        "manual_iR7P7a",
+        "manual_THB649",
+        "manual_QE4TNM",
+        "manual_qLQY3J",
+        "manual_zjzF4h"
+      ],
+      "name": "NoimptBBao File Storage",
+      "settings": {
+        "title": "Policy",
+        "background_color": "#f9f9f9",
+        "title_font_size_pc": 38,
+        "title_font_weight_pc": "700",
+        "title_alignment_pc": "left",
+        "title_font_size_mobile": 20,
+        "title_font_weight_mobile": "700",
+        "title_alignment_mobile": "center",
+        "grid_columns": 3,
+        "grid_columns_mobile": 2,
+        "padding_top_pc": 80,
+        "padding_bottom_pc": 80,
+        "padding_left_pc": 200,
+        "padding_right_pc": 200,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_left_mobile": 16,
+        "padding_right_mobile": 16,
+        "margin_top_pc": 20,
+        "margin_bottom_pc": 20,
+        "margin_left_pc": 0,
+        "margin_right_pc": 0,
+        "margin_top_mobile": 16,
+        "margin_bottom_mobile": 16,
+        "margin_left_mobile": 0,
+        "margin_right_mobile": 0
+      }
+    },
+    "newsletter_QVr3QH": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_D4YpUH": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Be the first to know</strong>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "highlighted_reveal": false
+          }
+        },
+        "text_PPTDPg": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Be the first to know when we launch.</p>",
+            "text_font": "body",
+            "text_size": "subtext-md",
+            "text_max_size": 32,
+            "text_line_height": 1.6,
+            "text_letter_spacing": 0,
+            "text_capitalize": false,
+            "secondary_color": false,
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle"
+          }
+        },
+        "form_JhTkya": {
+          "type": "form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_D4YpUH",
+        "text_PPTDPg",
+        "form_JhTkya"
+      ],
+      "name": "t:sections.newsletter.name",
+      "settings": {
+        "content_width": "medium",
+        "text_alignment": "center",
+        "text_alignment_mobile": "center",
+        "color_text": "",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "",
+        "gradient_highlight": "",
+        "color_button_text": "",
+        "color_button_background": "",
+        "color_button_gradient": "",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    },
+    "main-page": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "heading_size": "title-xl tracking-heading",
+        "heading_alignment": "text-left",
+        "heading_tag": "h1",
+        "text_size": "text-base",
+        "padding_top": 72,
+        "padding_bottom": 120,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    }
+  },
+  "order": [
+    "image_with_text_overlay_4d3WWW",
+    "empty_space_bRaEjB",
+    "noimpt_b_bao_file_row_inrQBm",
+    "newsletter_QVr3QH",
+    "main-page"
+  ]
+}

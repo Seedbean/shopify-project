@@ -1,0 +1,62 @@
+{%- doc -%}
+  Renders a single contact info row in the footer brand panel.
+  Layout: [icon] Label:\n value\n subtext lines
+
+  @param {object} block - Shopify block object (type: contact_item)
+{%- enddoc -%}
+
+{%- if block.settings.label != blank or block.settings.title != blank -%}
+<div class="footer__contact-item flex items-start gap-2" style="font-size:0.875rem;line-height:1.4;margin-bottom:{{ block.settings.spacing_bottom }}px;" {{ block.shopify_attributes }}>
+
+  {%- comment %} Icon: custom image takes priority over built-in SVG {%- endcomment %}
+  {%- if block.settings.custom_icon -%}
+    <span class="footer__contact-icon flex-shrink-0" style="margin-top:3px;width:{{ block.settings.custom_icon_size }}px;height:{{ block.settings.custom_icon_size }}px;">
+      {{- block.settings.custom_icon | image_url: width: 72 | image_tag: loading: 'lazy', style: 'width:100%;height:100%;object-fit:contain;opacity:0.75;' -}}
+    </span>
+  {%- elsif block.settings.icon != 'none' -%}
+    <span class="footer__contact-icon flex-shrink-0" style="margin-top:3px;opacity:0.75;width:18px;">
+      {%- case block.settings.icon -%}
+        {%- when 'mail' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        {%- when 'phone' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.95 12a19.79 19.79 0 01-3.07-8.67A2 2 0 012.86 1.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.11a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.02z"/></svg>
+        {%- when 'location' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        {%- when 'comment' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        {%- when 'clock' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        {%- when 'globe' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        {%- when 'info' -%}
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      {%- endcase -%}
+    </span>
+  {%- endif -%}
+
+  {%- comment %} Content {%- endcomment %}
+  <div class="flex flex-col" style="gap:1px;">
+    {%- if block.settings.title != blank -%}
+      <span style="font-weight:600;opacity:0.9;">{{ block.settings.title | escape }}</span>
+    {%- endif -%}
+
+    {%- if block.settings.label != blank -%}
+      {%- if block.settings.link != blank -%}
+        <a href="{{ block.settings.link }}" class="hover:opacity-75 transition-opacity" style="opacity:0.75;">{{ block.settings.label | escape }}</a>
+      {%- else -%}
+        <span style="opacity:0.75;">{{ block.settings.label | escape }}</span>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if block.settings.subtext != blank -%}
+      {%- assign lines = block.settings.subtext | split: "\n" -%}
+      {%- for line in lines -%}
+        {%- if line != blank -%}
+          <span style="opacity:0.6;font-size:0.85rem;">{{ line | escape }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+</div>
+{%- endif -%}

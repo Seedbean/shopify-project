@@ -1,0 +1,191 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_with_text_overlay_8mPrbb": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "breadcrumb_ymwxjk": {
+          "type": "breadcrumb",
+          "settings": {}
+        },
+        "heading_bgkGPN": {
+          "type": "heading",
+          "settings": {
+            "heading": "<strong>Refund Policy</strong>",
+            "heading_size": "title-lg tracking-heading",
+            "heading_tag": "h2",
+            "highlighted_text": "none",
+            "highlighted_scribble": "circle",
+            "highlighted_reveal": false
+          }
+        }
+      },
+      "block_order": [
+        "breadcrumb_ymwxjk",
+        "heading_bgkGPN"
+      ],
+      "name": "t:sections.image-with-text-overlay.name",
+      "settings": {
+        "transparent_header": false,
+        "image": "shopify://shop_images/Policy-PC.png",
+        "image_height": "adapt",
+        "content_width": "small",
+        "content_position": "md:items-center md:justify-start",
+        "text_alignment": "left",
+        "image_mobile": "shopify://shop_images/Policy-M.png",
+        "image_height_mobile": "adapt",
+        "content_position_mobile": "items-center justify-center",
+        "text_alignment_mobile": "left",
+        "color_text": "#ffffff",
+        "color_background": "",
+        "gradient_background": "",
+        "color_highlight": "#e0a580",
+        "gradient_highlight": "",
+        "color_button_text": "#171717",
+        "color_button_background": "#ffffff",
+        "color_button_gradient": "",
+        "color_overlay": "#171717",
+        "overlay_opacity": 0,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "divider": false,
+        "full_width": true,
+        "rounded": false,
+        "enable_parallax": true,
+        "parallax_direction": "vertical"
+      }
+    },
+    "noimpt_b_bao_link_buttons_TQDj9p": {
+      "type": "NoimptBBao-Link-Buttons",
+      "blocks": {
+        "button_LThkMg": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shipping Policy",
+            "button_link": "shopify://pages/shipping-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_hmHanK": {
+          "type": "button",
+          "settings": {
+            "button_label": "Return Policy",
+            "button_link": "shopify://pages/return-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_xi748L": {
+          "type": "button",
+          "settings": {
+            "button_label": "Refund Policy",
+            "button_link": "shopify://pages/refund-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_chn4WA": {
+          "type": "button",
+          "settings": {
+            "button_label": "Terms of Service",
+            "button_link": "shopify://pages/terms-of-service",
+            "open_new_tab": false
+          }
+        },
+        "button_LCWiCy": {
+          "type": "button",
+          "settings": {
+            "button_label": "Privacy Policy",
+            "button_link": "shopify://pages/privacy-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_qdqHaJ": {
+          "type": "button",
+          "settings": {
+            "button_label": "Cookies Policy",
+            "button_link": "shopify://pages/cookies-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_nPWyET": {
+          "type": "button",
+          "settings": {
+            "button_label": "Subscription Policy",
+            "button_link": "shopify://pages/subscription-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_MQ3X4R": {
+          "type": "button",
+          "settings": {
+            "button_label": "Payment & Billing Policy",
+            "button_link": "shopify://pages/payment-billing-policy",
+            "open_new_tab": false
+          }
+        },
+        "button_JLiYzP": {
+          "type": "button",
+          "settings": {
+            "button_label": "Claims Disclaimer",
+            "button_link": "shopify://pages/claims-disclaimer",
+            "open_new_tab": false
+          }
+        }
+      },
+      "block_order": [
+        "button_LThkMg",
+        "button_hmHanK",
+        "button_xi748L",
+        "button_chn4WA",
+        "button_LCWiCy",
+        "button_qdqHaJ",
+        "button_nPWyET",
+        "button_MQ3X4R",
+        "button_JLiYzP"
+      ],
+      "name": "NoimptBBao Link Buttons",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "pc_text_color": "#222222",
+        "pc_button_bg": "#ffffff",
+        "pc_border_color": "#222222",
+        "pc_active_text_color": "#ffffff",
+        "pc_active_bg_color": "#222222",
+        "pc_active_border_color": "#222222",
+        "pc_bg_color": "#ffffff",
+        "pc_font_bold": true,
+        "mobile_text_color": "#222222",
+        "mobile_bg_color": "#ffffff",
+        "mobile_border_color": "#222222",
+        "mobile_font_bold": false
+      }
+    },
+    "main-page": {
+      "type": "main-page",
+      "settings": {
+        "heading_size": "title-xl tracking-heading",
+        "heading_alignment": "text-left",
+        "heading_tag": "h1",
+        "text_size": "text-base",
+        "padding_top": 72,
+        "padding_bottom": 120,
+        "divider": false,
+        "narrow": true,
+        "rounded": false
+      }
+    }
+  },
+  "order": [
+    "image_with_text_overlay_8mPrbb",
+    "noimpt_b_bao_link_buttons_TQDj9p",
+    "main-page"
+  ]
+}

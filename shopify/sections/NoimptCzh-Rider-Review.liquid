@@ -1,0 +1,1882 @@
+{%- comment -%}
+  ------------------------------------------------------------------------------------------------------------------------
+  NoimptCzh Rider Review 2.0
+  A highly configurable consumer review section with 3D carousel cards
+  Features: Platform badges, review cards with background images, star ratings, product info
+  ------------------------------------------------------------------------------------------------------------------------
+{%- endcomment -%}
+
+<style>
+  #noimptczh-rider-review-{{ section.id }} {
+    /* Desktop Spacing */
+    --review-margin-top: {{ section.settings.margin_top_desktop }}px;
+    --review-margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+    --review-margin-left: {{ section.settings.margin_left_desktop }}px;
+    --review-margin-right: {{ section.settings.margin_right_desktop }}px;
+    --review-padding-top: {{ section.settings.padding_top_desktop }}px;
+    --review-padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    --review-padding-left: {{ section.settings.padding_left_desktop }}px;
+    --review-padding-right: {{ section.settings.padding_right_desktop }}px;
+
+    /* Layout */
+    --review-max-width: {{ section.settings.max_width }};
+    --review-bg-color: {{ section.settings.background_color }};
+
+    /* Header Title */
+    --review-title-size: {{ section.settings.title_size_desktop }}px;
+    --review-title-weight: {{ section.settings.title_weight }};
+    --review-title-color: {{ section.settings.title_color }};
+    --review-title-align: {{ section.settings.title_align_desktop }};
+
+    /* Badge Styles */
+    --review-badge-bg: {{ section.settings.badge_bg }};
+    --review-badge-border: {{ section.settings.badge_border }};
+    --review-badge-radius: {{ section.settings.badge_radius }}px;
+    --review-badge-label-color: {{ section.settings.badge_label_color }};
+    --review-badge-rating-color: {{ section.settings.badge_rating_color }};
+
+    /* Card Styles */
+    --review-card-width: {{ section.settings.card_width_desktop }}px;
+    --review-card-height: {{ section.settings.card_height_desktop }}px;
+    --review-card-radius: {{ section.settings.card_radius }}px;
+    --review-card-gap: {{ section.settings.card_gap_desktop }}px;
+
+    /* Card Title */
+    --review-card-title-size: {{ section.settings.card_title_size_desktop }}px;
+    --review-card-title-color: {{ section.settings.card_title_color }};
+    --review-card-title-weight: {{ section.settings.card_title_weight }};
+
+    /* Review Box */
+    --review-box-bg: {{ section.settings.review_box_bg }};
+    --review-box-radius: {{ section.settings.review_box_radius }}px;
+    --review-box-padding: {{ section.settings.review_box_padding_desktop }}px;
+
+    /* Reviewer Name */
+    --review-name-size: {{ section.settings.reviewer_name_size_desktop }}px;
+    --review-name-color: {{ section.settings.reviewer_name_color }};
+    --review-name-weight: {{ section.settings.reviewer_name_weight }};
+
+    /* Star Rating */
+    --review-star-color: {{ section.settings.star_color }};
+    --review-star-size: {{ section.settings.star_size_desktop }}px;
+
+    /* Review Text */
+    --review-text-size: {{ section.settings.review_text_size_desktop }}px;
+    --review-text-color: {{ section.settings.review_text_color }};
+    --review-text-line-height: {{ section.settings.review_text_line_height }};
+
+    /* Product Info */
+    --review-product-name-size: {{ section.settings.product_name_size_desktop }}px;
+    --review-product-name-color: {{ section.settings.product_name_color }};
+    --review-product-desc-size: {{ section.settings.product_desc_size_desktop }}px;
+    --review-product-desc-color: {{ section.settings.product_desc_color }};
+
+    /* Button */
+    --review-btn-bg: {{ section.settings.button_bg }};
+    --review-btn-text: {{ section.settings.button_text_color }};
+    --review-btn-border: {{ section.settings.button_border }};
+    --review-btn-radius: {{ section.settings.button_radius }}px;
+    --review-btn-bg-hover: {{ section.settings.button_bg_hover }};
+    --review-btn-text-hover: {{ section.settings.button_text_hover }};
+
+    /* Arrow */
+    --review-arrow-bg: {{ section.settings.arrow_bg }};
+    --review-arrow-color: {{ section.settings.arrow_color }};
+    --review-arrow-size: {{ section.settings.arrow_size_desktop }}px;
+  }
+
+  @media screen and (max-width: 767px) {
+    #noimptczh-rider-review-{{ section.id }} {
+      /* Mobile Spacing */
+      --review-margin-top: {{ section.settings.margin_top_mobile }}px;
+      --review-margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+      --review-margin-left: {{ section.settings.margin_left_mobile }}px;
+      --review-margin-right: {{ section.settings.margin_right_mobile }}px;
+      --review-padding-top: {{ section.settings.padding_top_mobile }}px;
+      --review-padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      --review-padding-left: {{ section.settings.padding_left_mobile }}px;
+      --review-padding-right: {{ section.settings.padding_right_mobile }}px;
+
+      /* Mobile Typography */
+      --review-title-size: {{ section.settings.title_size_mobile }}px;
+      --review-title-align: {{ section.settings.title_align_mobile }};
+
+      /* Mobile Card */
+      --review-card-width: {{ section.settings.card_width_mobile }}px;
+      --review-card-height: {{ section.settings.card_height_mobile }}px;
+      --review-card-gap: {{ section.settings.card_gap_mobile }}px;
+      --review-card-title-size: {{ section.settings.card_title_size_mobile }}px;
+
+      /* Mobile Review Box */
+      --review-box-padding: {{ section.settings.review_box_padding_mobile }}px;
+      --review-name-size: {{ section.settings.reviewer_name_size_mobile }}px;
+      --review-star-size: {{ section.settings.star_size_mobile }}px;
+      --review-text-size: {{ section.settings.review_text_size_mobile }}px;
+      --review-product-name-size: {{ section.settings.product_name_size_mobile }}px;
+      --review-product-desc-size: {{ section.settings.product_desc_size_mobile }}px;
+
+      /* Mobile Arrow */
+      --review-arrow-size: {{ section.settings.arrow_size_mobile }}px;
+    }
+  }
+
+  .noimptczh-rider-review {
+    position: relative;
+    width: 100%;
+    max-width: var(--review-max-width);
+    margin: var(--review-margin-top) var(--review-margin-right) var(--review-margin-bottom) var(--review-margin-left);
+    padding: var(--review-padding-top) var(--review-padding-left) var(--review-padding-bottom) var(--review-padding-right);
+    background-color: var(--review-bg-color);
+    overflow: hidden;
+  }
+
+  .noimptczh-rider-review--centered {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Header Section */
+  .noimptczh-rider-review__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__header {
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .noimptczh-rider-review__header-left {
+    flex: 1;
+  }
+
+  .noimptczh-rider-review__title {
+    font-size: var(--review-title-size);
+    font-weight: var(--review-title-weight);
+    color: var(--review-title-color);
+    text-align: var(--review-title-align);
+    margin: 0 0 24px 0;
+    line-height: 1.2;
+  }
+
+  /* Platform Badges */
+  .noimptczh-rider-review__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__badges {
+      gap: 12px;
+    }
+  }
+
+  .noimptczh-rider-review__badge {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px;
+    background-color: var(--review-badge-bg);
+    border: 1px solid var(--review-badge-border);
+    border-radius: var(--review-badge-radius);
+    min-width: 150px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__badge {
+      padding: 12px 16px;
+      min-width: 120px;
+      flex: 1;
+    }
+  }
+
+  .noimptczh-rider-review__badge-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--review-badge-label-color);
+  }
+
+  .noimptczh-rider-review__badge-label svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .noimptczh-rider-review__badge-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .noimptczh-rider-review__badge-logo {
+    height: 20px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .noimptczh-rider-review__badge-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--review-badge-rating-color);
+  }
+
+  .noimptczh-rider-review__badge-rating svg {
+    width: 16px;
+    height: 16px;
+    fill: #FFC107;
+  }
+
+  /* Header Button */
+  .noimptczh-rider-review__header-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background-color: var(--review-btn-bg);
+    color: var(--review-btn-text);
+    border: 1px solid var(--review-btn-border);
+    border-radius: var(--review-btn-radius);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .noimptczh-rider-review__header-btn:hover {
+    background-color: var(--review-btn-bg-hover);
+    color: var(--review-btn-text-hover);
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__header-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* Carousel Container */
+  .noimptczh-rider-review__carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+  }
+
+  .noimptczh-rider-review__carousel-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    min-height: calc(var(--review-card-height) + 40px);
+  }
+
+  .noimptczh-rider-review__cards {
+    position: relative;
+    width: 100%;
+    height: var(--review-card-height);
+    transform-style: preserve-3d;
+  }
+
+  /* Review Card */
+  .noimptczh-rider-review__card {
+    position: absolute;
+    width: var(--review-card-width);
+    height: var(--review-card-height);
+    left: 50%;
+    top: 0;
+    border-radius: var(--review-card-radius);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Center card - fully visible */
+  .noimptczh-rider-review__card--center {
+    transform: translateX(-50%) scale(1);
+    z-index: 10;
+    opacity: 1;
+  }
+
+  /* Left card - stacked behind, partially visible */
+  .noimptczh-rider-review__card--left {
+    transform: translateX(calc(-50% - var(--review-card-width) * 0.55)) scale(0.9);
+    z-index: 8;
+    opacity: 1;
+  }
+
+  /* Right card - stacked behind, partially visible */
+  .noimptczh-rider-review__card--right {
+    transform: translateX(calc(-50% + var(--review-card-width) * 0.55)) scale(0.9);
+    z-index: 8;
+    opacity: 1;
+  }
+
+  /* Far left card - more stacked, less visible */
+  .noimptczh-rider-review__card--far-left {
+    transform: translateX(calc(-50% - var(--review-card-width) * 0.95)) scale(0.8);
+    z-index: 6;
+    opacity: 0.85;
+  }
+
+  /* Far right card - more stacked, less visible */
+  .noimptczh-rider-review__card--far-right {
+    transform: translateX(calc(-50% + var(--review-card-width) * 0.95)) scale(0.8);
+    z-index: 6;
+    opacity: 0.85;
+  }
+
+  /* Extra far cards */
+  .noimptczh-rider-review__card--extra-left {
+    transform: translateX(calc(-50% - var(--review-card-width) * 1.25)) scale(0.7);
+    z-index: 4;
+    opacity: 0.5;
+  }
+
+  .noimptczh-rider-review__card--extra-right {
+    transform: translateX(calc(-50% + var(--review-card-width) * 1.25)) scale(0.7);
+    z-index: 4;
+    opacity: 0.5;
+  }
+
+  .noimptczh-rider-review__card--hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.5);
+  }
+
+  @media screen and (max-width: 1200px) {
+    .noimptczh-rider-review__card--extra-left,
+    .noimptczh-rider-review__card--extra-right {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+    .noimptczh-rider-review__card--far-left,
+    .noimptczh-rider-review__card--far-right {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__card--left {
+      transform: translateX(calc(-50% - var(--review-card-width) * 0.4)) scale(0.85);
+      opacity: 0.7;
+    }
+    .noimptczh-rider-review__card--right {
+      transform: translateX(calc(-50% + var(--review-card-width) * 0.4)) scale(0.85);
+      opacity: 0.7;
+    }
+  }
+
+  /* Card Background */
+  .noimptczh-rider-review__card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .noimptczh-rider-review__card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .noimptczh-rider-review__card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+  }
+
+  /* Card Title */
+  .noimptczh-rider-review__card-title {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    font-size: var(--review-card-title-size);
+    font-weight: var(--review-card-title-weight);
+    color: var(--review-card-title-color);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    margin: 0;
+    z-index: 2;
+  }
+
+  /* Review Box */
+  .noimptczh-rider-review__review-box {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background: var(--review-box-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--review-box-radius);
+    padding: var(--review-box-padding);
+    z-index: 2;
+  }
+
+  .noimptczh-rider-review__reviewer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .noimptczh-rider-review__reviewer-name {
+    font-size: var(--review-name-size);
+    font-weight: var(--review-name-weight);
+    color: var(--review-name-color);
+    margin: 0;
+  }
+
+  .noimptczh-rider-review__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .noimptczh-rider-review__star {
+    width: var(--review-star-size);
+    height: var(--review-star-size);
+    fill: var(--review-star-color);
+  }
+
+  .noimptczh-rider-review__text {
+    font-size: var(--review-text-size);
+    color: var(--review-text-color);
+    line-height: var(--review-text-line-height);
+    margin: 0 0 12px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .noimptczh-rider-review__product {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .noimptczh-rider-review__product-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .noimptczh-rider-review__product-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .noimptczh-rider-review__product-name {
+    font-size: var(--review-product-name-size);
+    font-weight: 600;
+    color: var(--review-product-name-color);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .noimptczh-rider-review__product-desc {
+    font-size: var(--review-product-desc-size);
+    color: var(--review-product-desc-color);
+    margin: 2px 0 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Arrow Navigation */
+  .noimptczh-rider-review__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--review-arrow-size);
+    height: var(--review-arrow-size);
+    border-radius: 50%;
+    background-color: var(--review-arrow-bg);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    transition: all 0.3s ease;
+    color: var(--review-arrow-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .noimptczh-rider-review__arrow:hover {
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .noimptczh-rider-review__arrow--prev {
+    left: 20px;
+  }
+
+  .noimptczh-rider-review__arrow--next {
+    right: 20px;
+  }
+
+  .noimptczh-rider-review__arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review__arrow {
+      width: 40px;
+      height: 40px;
+    }
+    .noimptczh-rider-review__arrow--prev {
+      left: 10px;
+    }
+    .noimptczh-rider-review__arrow--next {
+      right: 10px;
+    }
+    .noimptczh-rider-review__arrow svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  /* Responsive Display Control */
+  .noimptczh-rider-review--hide-desktop {
+    display: block;
+  }
+  .noimptczh-rider-review--hide-mobile {
+    display: block;
+  }
+
+  @media screen and (min-width: 768px) {
+    .noimptczh-rider-review--hide-desktop {
+      display: none !important;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .noimptczh-rider-review--hide-mobile {
+      display: none !important;
+    }
+  }
+</style>
+
+{%- liquid
+  assign show_class = ''
+  if section.settings.show_on_desktop == false
+    assign show_class = show_class | append: ' noimptczh-rider-review--hide-desktop'
+  endif
+  if section.settings.show_on_mobile == false
+    assign show_class = show_class | append: ' noimptczh-rider-review--hide-mobile'
+  endif
+
+  assign centered_class = ''
+  if section.settings.centered == true
+    assign centered_class = ' noimptczh-rider-review--centered'
+  endif
+-%}
+
+<section
+  id="noimptczh-rider-review-{{ section.id }}"
+  class="noimptczh-rider-review{{ centered_class }}{{ show_class }}"
+  data-rider-review
+>
+  <!-- Header Section -->
+  <header class="noimptczh-rider-review__header">
+    <div class="noimptczh-rider-review__header-left">
+      {%- if section.settings.title != blank -%}
+        <{{ section.settings.title_tag }} class="noimptczh-rider-review__title">
+          {{ section.settings.title }}
+        </{{ section.settings.title_tag }}>
+      {%- endif -%}
+
+      <!-- Platform Badges -->
+      {%- if section.settings.show_badges -%}
+        <div class="noimptczh-rider-review__badges">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'badge' -%}
+              <div class="noimptczh-rider-review__badge" {{ block.shopify_attributes }}>
+                {%- if block.settings.badge_label != blank -%}
+                  <span class="noimptczh-rider-review__badge-label">
+                    {%- if block.settings.badge_label_icon != blank -%}
+                      <img src="{{ block.settings.badge_label_icon | image_url: width: 32 }}" alt="" width="16" height="16" loading="lazy">
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    {%- endif -%}
+                    {{ block.settings.badge_label }}
+                  </span>
+                {%- endif -%}
+                <div class="noimptczh-rider-review__badge-content">
+                  {%- if block.settings.badge_logo != blank -%}
+                    <img
+                      class="noimptczh-rider-review__badge-logo"
+                      src="{{ block.settings.badge_logo | image_url: width: 200 }}"
+                      alt="{{ block.settings.badge_name }}"
+                      width="100"
+                      height="20"
+                      loading="lazy"
+                    >
+                  {%- elsif block.settings.badge_name != blank -%}
+                    <span style="font-weight: 600;">{{ block.settings.badge_name }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.badge_rating != blank -%}
+                    <span class="noimptczh-rider-review__badge-rating">
+                      <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                      {{ block.settings.badge_rating }}
+                    </span>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.button_text != blank -%}
+      <a
+        href="{{ section.settings.button_link }}"
+        class="noimptczh-rider-review__header-btn"
+        {% if section.settings.button_new_window %}target="_blank" rel="noopener"{% endif %}
+      >
+        {{ section.settings.button_text }}
+      </a>
+    {%- endif -%}
+  </header>
+
+  <!-- Carousel Section -->
+  {%- assign review_blocks = section.blocks | where: 'type', 'review' -%}
+  {%- if review_blocks.size > 0 -%}
+    <div class="noimptczh-rider-review__carousel">
+      <div class="noimptczh-rider-review__carousel-wrapper">
+        <div class="noimptczh-rider-review__cards" data-cards>
+          {%- for block in review_blocks -%}
+            <article
+              class="noimptczh-rider-review__card"
+              data-card-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <!-- Card Background -->
+              <figure class="noimptczh-rider-review__card-bg">
+                {%- if block.settings.background_image != blank -%}
+                  <img
+                    class="noimptczh-rider-review__card-image"
+                    src="{{ block.settings.background_image | image_url: width: 800 }}"
+                    alt="{{ block.settings.card_title | escape }}"
+                    loading="lazy"
+                    width="400"
+                    height="500"
+                  >
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'noimptczh-rider-review__card-image placeholder' }}
+                {%- endif -%}
+                <div class="noimptczh-rider-review__card-overlay" aria-hidden="true"></div>
+              </figure>
+
+              <!-- Card Title -->
+              {%- if block.settings.card_title != blank -%}
+                <h3 class="noimptczh-rider-review__card-title">{{ block.settings.card_title }}</h3>
+              {%- endif -%}
+
+              <!-- Review Box -->
+              <div class="noimptczh-rider-review__review-box">
+                <div class="noimptczh-rider-review__reviewer">
+                  {%- if block.settings.reviewer_name != blank -%}
+                    <span class="noimptczh-rider-review__reviewer-name">{{ block.settings.reviewer_name }}</span>
+                  {%- endif -%}
+                  {%- if block.settings.star_rating > 0 -%}
+                    <div class="noimptczh-rider-review__stars" aria-label="{{ block.settings.star_rating }} stars">
+                      {%- for i in (1..5) -%}
+                        {%- if i <= block.settings.star_rating -%}
+                          <svg class="noimptczh-rider-review__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        {%- else -%}
+                          <svg class="noimptczh-rider-review__star" viewBox="0 0 24 24" style="fill: #ddd;" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+                {%- if block.settings.review_text != blank -%}
+                  <p class="noimptczh-rider-review__text">{{ block.settings.review_text }}</p>
+                {%- endif -%}
+
+                {%- if block.settings.product_name != blank -%}
+                  <div class="noimptczh-rider-review__product">
+                    {%- if block.settings.product_icon != blank -%}
+                      <img
+                        class="noimptczh-rider-review__product-icon"
+                        src="{{ block.settings.product_icon | image_url: width: 80 }}"
+                        alt="{{ block.settings.product_name }}"
+                        width="40"
+                        height="40"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                    <div class="noimptczh-rider-review__product-info">
+                      <p class="noimptczh-rider-review__product-name">{{ block.settings.product_name }}</p>
+                      {%- if block.settings.product_description != blank -%}
+                        <p class="noimptczh-rider-review__product-desc">{{ block.settings.product_description }}</p>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        <!-- Arrow Navigation -->
+        {%- if section.settings.show_arrows and review_blocks.size > 1 -%}
+          <button type="button" class="noimptczh-rider-review__arrow noimptczh-rider-review__arrow--prev" data-prev aria-label="{{ 'general.pagination.previous' | t }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="noimptczh-rider-review__arrow noimptczh-rider-review__arrow--next" data-next aria-label="{{ 'general.pagination.next' | t }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if review_blocks.size > 1 -%}
+  <script>
+    (function() {
+      const section = document.querySelector('#noimptczh-rider-review-{{ section.id }}[data-rider-review]');
+      if (!section) return;
+
+      const cards = section.querySelectorAll('[data-card-index]');
+      const prevBtn = section.querySelector('[data-prev]');
+      const nextBtn = section.querySelector('[data-next]');
+
+      if (cards.length <= 1) return;
+
+      let currentIndex = 0;
+      const totalCards = cards.length;
+
+      function getPosition(index, current, total) {
+        const diff = index - current;
+        const normalizedDiff = ((diff % total) + total) % total;
+        const reverseDiff = total - normalizedDiff;
+
+        // Center card
+        if (normalizedDiff === 0) return 'center';
+
+        // Immediate neighbors
+        if (normalizedDiff === 1) return 'right';
+        if (reverseDiff === 1) return 'left';
+
+        // Second level
+        if (normalizedDiff === 2) return 'far-right';
+        if (reverseDiff === 2) return 'far-left';
+
+        // Third level
+        if (normalizedDiff === 3) return 'extra-right';
+        if (reverseDiff === 3) return 'extra-left';
+
+        // Hide all others
+        return 'hidden';
+      }
+
+      function updateCards() {
+        cards.forEach(function(card, index) {
+          card.classList.remove(
+            'noimptczh-rider-review__card--center',
+            'noimptczh-rider-review__card--left',
+            'noimptczh-rider-review__card--right',
+            'noimptczh-rider-review__card--far-left',
+            'noimptczh-rider-review__card--far-right',
+            'noimptczh-rider-review__card--extra-left',
+            'noimptczh-rider-review__card--extra-right',
+            'noimptczh-rider-review__card--hidden'
+          );
+
+          const position = getPosition(index, currentIndex, totalCards);
+          card.classList.add('noimptczh-rider-review__card--' + position);
+        });
+      }
+
+      function goToSlide(index) {
+        if (index < 0) index = totalCards - 1;
+        if (index >= totalCards) index = 0;
+        currentIndex = index;
+        updateCards();
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      // Event listeners
+      if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+      if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+      // Click on side cards to navigate
+      cards.forEach(function(card, index) {
+        card.addEventListener('click', function() {
+          if (index !== currentIndex) {
+            goToSlide(index);
+          }
+        });
+      });
+
+      // Touch/Swipe support
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      section.addEventListener('touchstart', function(e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      section.addEventListener('touchend', function(e) {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+      }, { passive: true });
+
+      // Autoplay
+      {%- if section.settings.autoplay -%}
+        let autoplayInterval = null;
+        const autoplaySpeed = {{ section.settings.autoplay_speed }} * 1000;
+
+        function startAutoplay() {
+          stopAutoplay();
+          autoplayInterval = setInterval(nextSlide, autoplaySpeed);
+        }
+
+        function stopAutoplay() {
+          if (autoplayInterval) {
+            clearInterval(autoplayInterval);
+            autoplayInterval = null;
+          }
+        }
+
+        section.addEventListener('mouseenter', stopAutoplay);
+        section.addEventListener('mouseleave', startAutoplay);
+
+        startAutoplay();
+      {%- endif -%}
+
+      // Initialize
+      updateCards();
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "NoimptCzh Rider Review",
+  "class": "shopify-section--noimptczh-rider-review",
+  "tag": "section",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "max_width",
+      "label": "Max Width",
+      "options": [
+        { "value": "100%", "label": "Full Width" },
+        { "value": "1200px", "label": "1200px" },
+        { "value": "1400px", "label": "1400px" },
+        { "value": "1600px", "label": "1600px" },
+        { "value": "1800px", "label": "1800px" }
+      ],
+      "default": "100%"
+    },
+    {
+      "type": "checkbox",
+      "id": "centered",
+      "label": "Center Component",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Margin Top (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Margin Bottom (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_desktop",
+      "label": "Margin Left (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_desktop",
+      "label": "Margin Right (Desktop)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "Padding Left (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "Padding Right (Desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "Margin Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+        {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "Margin Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_left_mobile",
+      "label": "Margin Left (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_right_mobile",
+      "label": "Margin Right (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom (Mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding Left (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding Right (Mobile)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Header Title"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Puckipuppy Reviews From The Rider's Seat"
+    },
+    {
+      "type": "select",
+      "id": "title_tag",
+      "label": "Title Tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" },
+        { "value": "p", "label": "Paragraph" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "Title Size (Desktop)",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "Title Size (Mobile)",
+      "min": 18,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "select",
+      "id": "title_weight",
+      "label": "Title Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" },
+        { "value": "800", "label": "Extra Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#171717"
+    },
+    {
+      "type": "select",
+      "id": "title_align_desktop",
+      "label": "Title Align (Desktop)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "title_align_mobile",
+      "label": "Title Align (Mobile)",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Platform Badges"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show Platform Badges",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "badge_bg",
+      "label": "Badge Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "badge_border",
+      "label": "Badge Border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "range",
+      "id": "badge_radius",
+      "label": "Badge Border Radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "badge_label_color",
+      "label": "Badge Label Color",
+      "default": "#e67e22"
+    },
+    {
+      "type": "color",
+      "id": "badge_rating_color",
+      "label": "Badge Rating Color",
+      "default": "#171717"
+    },
+    {
+      "type": "header",
+      "content": "Header Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Read More Reviews"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_window",
+      "label": "Open in new window",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#171717"
+    },
+    {
+      "type": "color",
+      "id": "button_border",
+      "label": "Button Border",
+      "default": "#171717"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button Border Radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "button_bg_hover",
+      "label": "Button Background (Hover)",
+      "default": "#171717"
+    },
+    {
+      "type": "color",
+      "id": "button_text_hover",
+      "label": "Button Text (Hover)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Card Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_width_desktop",
+      "label": "Card Width (Desktop)",
+      "min": 300,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "Card Width (Mobile)",
+      "min": 250,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "card_height_desktop",
+      "label": "Card Height (Desktop)",
+      "min": 350,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 450
+    },
+    {
+      "type": "range",
+      "id": "card_height_mobile",
+      "label": "Card Height (Mobile)",
+      "min": 300,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card Border Radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "card_gap_desktop",
+      "label": "Card Gap (Desktop)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_gap_mobile",
+      "label": "Card Gap (Mobile)",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Card Title Style"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card Title Size (Desktop)",
+      "min": 14,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card Title Size (Mobile)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "card_title_weight",
+      "label": "Card Title Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Review Box Style"
+    },
+    {
+      "type": "color",
+      "id": "review_box_bg",
+      "label": "Review Box Background",
+      "default": "rgba(255, 255, 255, 0.95)"
+    },
+    {
+      "type": "range",
+      "id": "review_box_radius",
+      "label": "Review Box Radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "review_box_padding_desktop",
+      "label": "Review Box Padding (Desktop)",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "review_box_padding_mobile",
+      "label": "Review Box Padding (Mobile)",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Reviewer Name Style"
+    },
+    {
+      "type": "range",
+      "id": "reviewer_name_size_desktop",
+      "label": "Name Size (Desktop)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "reviewer_name_size_mobile",
+      "label": "Name Size (Mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "reviewer_name_color",
+      "label": "Name Color",
+      "default": "#171717"
+    },
+    {
+      "type": "select",
+      "id": "reviewer_name_weight",
+      "label": "Name Weight",
+      "options": [
+        { "value": "400", "label": "Normal" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi Bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Star Rating Style"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star Color",
+      "default": "#FFC107"
+    },
+    {
+      "type": "range",
+      "id": "star_size_desktop",
+      "label": "Star Size (Desktop)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "star_size_mobile",
+      "label": "Star Size (Mobile)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Review Text Style"
+    },
+    {
+      "type": "range",
+      "id": "review_text_size_desktop",
+      "label": "Text Size (Desktop)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "review_text_size_mobile",
+      "label": "Text Size (Mobile)",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "review_text_color",
+      "label": "Text Color",
+      "default": "#4a4a4a"
+    },
+    {
+      "type": "range",
+      "id": "review_text_line_height",
+      "label": "Text Line Height",
+      "min": 1.2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "type": "header",
+      "content": "Product Info Style"
+    },
+    {
+      "type": "range",
+      "id": "product_name_size_desktop",
+      "label": "Product Name Size (Desktop)",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "product_name_size_mobile",
+      "label": "Product Name Size (Mobile)",
+      "min": 11,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "product_name_color",
+      "label": "Product Name Color",
+      "default": "#171717"
+    },
+    {
+      "type": "range",
+      "id": "product_desc_size_desktop",
+      "label": "Product Desc Size (Desktop)",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "product_desc_size_mobile",
+      "label": "Product Desc Size (Mobile)",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "color",
+      "id": "product_desc_color",
+      "label": "Product Desc Color",
+      "default": "#6b6b6b"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show Arrows",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "arrow_bg",
+      "label": "Arrow Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "arrow_color",
+      "label": "Arrow Color",
+      "default": "#171717"
+    },
+    {
+      "type": "range",
+      "id": "arrow_size_desktop",
+      "label": "Arrow Size (Desktop)",
+      "min": 36,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "arrow_size_mobile",
+      "label": "Arrow Size (Mobile)",
+      "min": 32,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Enable Autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Autoplay Speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Responsive Display"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "Show on Desktop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "Show on Mobile",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Platform Badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_label",
+          "label": "Badge Label",
+          "default": "NO.1 In Ebike"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_label_icon",
+          "label": "Badge Label Icon"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge_logo",
+          "label": "Platform Logo"
+        },
+        {
+          "type": "text",
+          "id": "badge_name",
+          "label": "Platform Name",
+          "default": "Trustpilot"
+        },
+        {
+          "type": "text",
+          "id": "badge_rating",
+          "label": "Rating",
+          "default": "4.8"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review Card",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Background"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "header",
+          "content": "Card Title"
+        },
+        {
+          "type": "text",
+          "id": "card_title",
+          "label": "Card Title",
+          "default": "Ready to enjoy ride time with your family?"
+        },
+        {
+          "type": "header",
+          "content": "Reviewer Info"
+        },
+        {
+          "type": "text",
+          "id": "reviewer_name",
+          "label": "Reviewer Name",
+          "default": "David W."
+        },
+        {
+          "type": "range",
+          "id": "star_rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "header",
+          "content": "Review Content"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Amy Van Hout: Snow finally melted, so we were able to try out our new Puckipuppy trikes we just bought! We call ourselves \"The Hout House\" and we love adventures and look forward to biking on our new trikes, whether it be"
+        },
+        {
+          "type": "header",
+          "content": "Product Info"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_icon",
+          "label": "Product Icon"
+        },
+        {
+          "type": "text",
+          "id": "product_name",
+          "label": "Product Name",
+          "default": "Husky Plus Etrike"
+        },
+        {
+          "type": "text",
+          "id": "product_description",
+          "label": "Product Description",
+          "default": "Dual battery long endurance E-Trike."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NoimptCzh Rider Review",
+      "category": "Reviews",
+      "blocks": [
+        {
+          "type": "badge",
+          "settings": {
+            "badge_label": "NO.1 In Ebike",
+            "badge_name": "Trustpilot",
+            "badge_rating": "4.8"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "badge_label": "NO.1 In Ebike",
+            "badge_name": "BBB Accredited",
+            "badge_rating": "4.8"
+          }
+        },
+        {
+          "type": "badge",
+          "settings": {
+            "badge_label": "NO.1 In Ebike",
+            "badge_name": "Amazon",
+            "badge_rating": "4.8"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "card_title": "Ready to enjoy ride time with your family?",
+            "reviewer_name": "David W.",
+            "star_rating": 5,
+            "review_text": "Amy Van Hout: Snow finally melted, so we were able to try out our new Puckipuppy trikes we just bought! We call ourselves \"The Hout House\" and we love adventures and look forward to biking on our new trikes, whether it be",
+            "product_name": "Husky Plus Etrike",
+            "product_description": "Dual battery long endurance E-Trike."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "card_title": "Glide through the city with elegance",
+            "reviewer_name": "Benjamin Carter",
+            "star_rating": 5,
+            "review_text": "I used to arrive at meetings or be running late. My commute meant nothing if it involved my Poodle electric bike. It's the best!",
+            "product_name": "Poodle Ebike",
+            "product_description": "Top-spec urban commuter."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "card_title": "Ready for your next ride?",
+            "reviewer_name": "Martinez",
+            "star_rating": 5,
+            "review_text": "Alex Morgan: In this city, distance is a trip meant nothing if it involves my powerful companion — the best riding experience!",
+            "product_name": "Doberman Ebike",
+            "product_description": "42 lbs ultra-light, torque sensor."
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["footer", "header", "custom.overlay"]
+  }
+}
+{% endschema %}

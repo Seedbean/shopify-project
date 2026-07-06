@@ -1,0 +1,2334 @@
+<style>
+  #shopify-section-{{ section.id }} {
+    --nbus-bg: {{ section.settings.background_color }};
+    --nbus-title: {{ section.settings.title_color }};
+    --nbus-text: {{ section.settings.text_color }};
+    --nbus-muted: {{ section.settings.muted_color }};
+    --nbus-card-bg: {{ section.settings.card_bg_color }};
+    --nbus-card-text: {{ section.settings.card_text_color }};
+    --nbus-tag-bg: {{ section.settings.tag_bg_color }};
+    --nbus-tag-text: {{ section.settings.tag_text_color }};
+    --nbus-button-bg: {{ section.settings.button_bg_color }};
+    --nbus-button-text: {{ section.settings.button_text_color }};
+    --nbus-radius: {{ section.settings.card_radius }}px;
+    --nbus-photo-ratio: {{ section.settings.photo_ratio }};
+  }
+
+  .nbus-{{ section.id }} * {
+    box-sizing: border-box;
+  }
+
+  .nbus-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background: var(--nbus-bg);
+    margin-top: {{ section.settings.margin_top_mobile }}px;
+    margin-bottom: {{ section.settings.margin_bottom_mobile }}px;
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    min-height: {{ section.settings.min_height_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }} {
+      margin-top: {{ section.settings.margin_top_desktop }}px;
+      margin-bottom: {{ section.settings.margin_bottom_desktop }}px;
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+      min-height: {{ section.settings.min_height_desktop }}px;
+    }
+  }
+
+  .nbus-{{ section.id }}__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--nbus-bg);
+  }
+
+  .nbus-{{ section.id }}__background picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nbus-{{ section.id }}__background img,
+  .nbus-{{ section.id }}__background video,
+  .nbus-{{ section.id }}__bg-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: {{ section.settings.bg_position_mobile }};
+  }
+
+  .nbus-{{ section.id }}__background video,
+  .nbus-{{ section.id }}__bg-video {
+    position: absolute;
+    inset: 0;
+  }
+
+  .nbus-{{ section.id }}__bg-video--mobile {
+    display: none !important;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__background img,
+    .nbus-{{ section.id }}__background video,
+    .nbus-{{ section.id }}__bg-video {
+      object-position: {{ section.settings.bg_position_desktop }};
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .nbus-{{ section.id }}__bg-video--desktop-has-mobile {
+      display: none !important;
+    }
+
+    .nbus-{{ section.id }}__bg-video--mobile {
+      display: block !important;
+    }
+  }
+
+  .nbus-{{ section.id }}__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+  }
+
+  .nbus-{{ section.id }}__inner {
+    position: relative;
+    z-index: 2;
+    width: min({{ section.settings.max_width }}px, calc(100% - {{ section.settings.side_padding_mobile | times: 2 }}px));
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__inner {
+      width: min({{ section.settings.max_width }}px, calc(100% - {{ section.settings.side_padding_desktop | times: 2 }}px));
+    }
+  }
+
+  .nbus-{{ section.id }}__header {
+    text-align: {{ section.settings.text_align_mobile }};
+    margin-bottom: {{ section.settings.header_margin_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__header {
+      text-align: {{ section.settings.text_align_desktop }};
+      margin-bottom: {{ section.settings.header_margin_bottom_desktop }}px;
+    }
+  }
+
+  .nbus-{{ section.id }}__eyebrow {
+    margin: 0 0 10px;
+    color: var(--nbus-muted);
+    font-size: {{ section.settings.eyebrow_size_mobile }}px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .nbus-{{ section.id }}__title {
+    margin: 0;
+    color: var(--nbus-title);
+    font-size: {{ section.settings.title_size_mobile }}px;
+    line-height: 1.08;
+    font-weight: {{ section.settings.title_weight }};
+  }
+
+  .nbus-{{ section.id }}__description {
+    margin: 14px auto 0;
+    max-width: {{ section.settings.description_max_width }}px;
+    color: var(--nbus-text);
+    font-size: {{ section.settings.description_size_mobile }}px;
+    line-height: 1.6;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__eyebrow {
+      font-size: {{ section.settings.eyebrow_size_desktop }}px;
+    }
+
+    .nbus-{{ section.id }}__title {
+      font-size: {{ section.settings.title_size_desktop }}px;
+    }
+
+    .nbus-{{ section.id }}__description {
+      font-size: {{ section.settings.description_size_desktop }}px;
+    }
+
+    .nbus-{{ section.id }}__header--left .nbus-{{ section.id }}__description {
+      margin-left: 0;
+    }
+
+    .nbus-{{ section.id }}__header--right .nbus-{{ section.id }}__description {
+      margin-right: 0;
+    }
+  }
+
+  .nbus-{{ section.id }}__stage-wrap {
+    position: relative;
+  }
+
+  .nbus-{{ section.id }}__stage {
+    position: relative;
+    min-height: {{ section.settings.stage_height_mobile }}px;
+    border-radius: {{ section.settings.stage_radius }}px;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__stage {
+      min-height: {{ section.settings.stage_height_desktop }}px;
+    }
+  }
+
+  .nbus-{{ section.id }}__photo {
+    position: absolute;
+    left: var(--x, 50%);
+    top: var(--y, 50%);
+    z-index: var(--z, 2);
+    width: {{ section.settings.card_width_mobile }}px;
+    background: var(--nbus-card-bg);
+    color: var(--nbus-card-text);
+    border-radius: var(--nbus-radius);
+    padding: {{ section.settings.card_padding_mobile }}px;
+    box-shadow: 0 {{ section.settings.shadow_y }}px {{ section.settings.shadow_blur }}px rgba(0, 0, 0, {{ section.settings.shadow_opacity | divided_by: 100.0 }});
+    opacity: 0;
+    transform:
+      translate(-50%, -50%)
+      translate(var(--home-x, 0px), var(--home-y, 80px))
+      rotate(var(--deck-r, 0deg))
+      scale(.32);
+    transition:
+      opacity {{ section.settings.enter_duration }}ms ease,
+      transform {{ section.settings.enter_duration }}ms cubic-bezier(.2,.8,.2,1),
+      filter {{ section.settings.enter_duration }}ms ease;
+    will-change: transform, opacity;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__photo {
+      width: {{ section.settings.card_width_desktop }}px;
+      padding: {{ section.settings.card_padding }}px;
+    }
+  }
+
+  .nbus-{{ section.id }}__photo.is-in {
+    opacity: 1;
+    transform:
+      translate(-50%, -50%)
+      translate(0, 0)
+      rotate(var(--r, 0deg))
+      scale(var(--s, 1));
+  }
+
+  .nbus-{{ section.id }}__photo.is-leaving {
+    opacity: 0;
+    filter: blur(1px);
+    transform:
+      translate(-50%, -50%)
+      translate(var(--home-x, 0px), var(--home-y, 80px))
+      rotate(var(--deck-r, 0deg))
+      scale(.32);
+  }
+
+  .nbus-{{ section.id }}__photo-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--nbus-photo-ratio);
+    border-radius: max(0px, calc(var(--nbus-radius) - 4px));
+    background: #f5f0ea;
+  }
+
+  .nbus-{{ section.id }}__photo-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .nbus-{{ section.id }}__photo-content {
+    padding: {{ section.settings.text_padding_top }}px 2px 0;
+  }
+
+  .nbus-{{ section.id }}__photo-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .nbus-{{ section.id }}__username {
+    color: var(--nbus-muted);
+    font-size: {{ section.settings.username_size }}px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .nbus-{{ section.id }}__tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--nbus-tag-bg);
+    color: var(--nbus-tag-text);
+    font-size: {{ section.settings.tag_size }}px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .nbus-{{ section.id }}__photo-title {
+    margin: 0;
+    color: var(--nbus-card-text);
+    font-size: {{ section.settings.card_title_size }}px;
+    line-height: 1.28;
+    font-weight: 750;
+    display: -webkit-box;
+    -webkit-line-clamp: {{ section.settings.card_title_lines }};
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .nbus-{{ section.id }}__photo.is-clickable {
+    cursor: pointer;
+  }
+
+  .nbus-{{ section.id }}__empty {
+    height: 100%;
+    min-height: inherit;
+    display: grid;
+    place-items: center;
+    color: var(--nbus-muted);
+    text-align: center;
+    border: 1px dashed rgba(0,0,0,.18);
+    border-radius: {{ section.settings.stage_radius }}px;
+    background: rgba(255,255,255,.35);
+  }
+
+  .nbus-{{ section.id }}__deck {
+    position: absolute;
+    left: 50%;
+    bottom: {{ section.settings.deck_bottom_mobile }}px;
+    z-index: 90;
+    width: {{ section.settings.deck_width_mobile }}px;
+    height: {{ section.settings.deck_height_mobile }}px;
+    pointer-events: none;
+    opacity: 0;
+    background: transparent !important;
+    transform: translate(-50%, 28px) rotate({{ section.settings.deck_rotate_mobile }}deg) scale(.9);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .nbus-{{ section.id }}.is-active .nbus-{{ section.id }}__deck {
+    opacity: {% if section.settings.show_deck %}1{% else %}0{% endif %};
+    transform: translate(-50%, 0) rotate({{ section.settings.deck_rotate_mobile }}deg) scale(1);
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__deck {
+      left: {{ section.settings.deck_left_desktop }}px;
+      bottom: {{ section.settings.deck_bottom_desktop }}px;
+      width: {{ section.settings.deck_width_desktop }}px;
+      height: {{ section.settings.deck_height_desktop }}px;
+      transform: translateY(28px) rotate({{ section.settings.deck_rotate_desktop }}deg) scale(.9);
+    }
+
+    .nbus-{{ section.id }}.is-active .nbus-{{ section.id }}__deck {
+      transform: translateY(0) rotate({{ section.settings.deck_rotate_desktop }}deg) scale(1);
+    }
+  }
+
+  .nbus-{{ section.id }}__deck-custom {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+    mix-blend-mode: normal !important;
+    filter: none !important;
+  }
+
+  .nbus-{{ section.id }}__deck-built {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+  }
+
+  .nbus-{{ section.id }}__deck-paper {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: {{ section.settings.deck_color }};
+    box-shadow: 0 16px 30px rgba(0,0,0,.18);
+  }
+
+  .nbus-{{ section.id }}__deck-paper:nth-child(1) {
+    transform: translate(12px, 10px) rotate(10deg);
+    opacity: .5;
+  }
+
+  .nbus-{{ section.id }}__deck-paper:nth-child(2) {
+    transform: translate(6px, 5px) rotate(4deg);
+    opacity: .76;
+  }
+
+  .nbus-{{ section.id }}__deck-main {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,0) 38%),
+      {{ section.settings.deck_color }};
+    box-shadow: 0 18px 34px rgba(0,0,0,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .nbus-{{ section.id }}__deck-label {
+    position: relative;
+    z-index: 2;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.62);
+    color: {{ section.settings.deck_text_color }};
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+  }
+
+  .nbus-{{ section.id }}__controls {
+    display: flex;
+    justify-content: center;
+    margin-top: {{ section.settings.button_margin_top_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .nbus-{{ section.id }}__controls {
+      margin-top: {{ section.settings.button_margin_top_desktop }}px;
+    }
+  }
+
+  .nbus-{{ section.id }}__button {
+    min-height: {{ section.settings.button_height }}px;
+    padding: 0 {{ section.settings.button_padding_x }}px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: {{ section.settings.button_radius }}px;
+    background: var(--nbus-button-bg);
+    color: var(--nbus-button-text);
+    text-decoration: none;
+    font-size: {{ section.settings.button_size }}px;
+    font-weight: 750;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  .nbus-{{ section.id }}__button:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+  }
+
+  @media screen and (max-width: 749px) {
+    {% unless section.settings.show_mobile_text %}
+      .nbus-{{ section.id }}__photo-content {
+        display: none;
+      }
+    {% endunless %}
+  }
+
+  {% unless section.settings.show_on_mobile %}
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section.id }} {
+        display: none;
+      }
+    }
+  {% endunless %}
+
+  {% unless section.settings.show_on_desktop %}
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section.id }} {
+        display: none;
+      }
+    }
+  {% endunless %}
+</style>
+
+<section
+  class="nbus-{{ section.id }}"
+  data-nbus-root
+  data-display-count-desktop="{{ section.settings.display_count_desktop }}"
+  data-display-count-mobile="{{ section.settings.display_count_mobile }}"
+  data-update-enabled="{{ section.settings.enable_random_update }}"
+  data-update-interval="{{ section.settings.update_interval }}"
+  data-pause-hover="{{ section.settings.pause_on_hover }}"
+>
+  <div class="nbus-{{ section.id }}__background">
+    {%- assign bg_type = section.settings.background_type | default: 'color' -%}
+
+    {%- if bg_type == 'video' -%}
+      {%- assign main_video = section.settings.background_video -%}
+
+      {%- if main_video == blank and section.settings.background_video_mobile != blank -%}
+        {%- assign main_video = section.settings.background_video_mobile -%}
+      {%- endif -%}
+
+      {%- capture desktop_bg_video_class -%}nbus-{{ section.id }}__bg-video nbus-{{ section.id }}__bg-video--desktop-has-mobile{%- endcapture -%}
+      {%- capture mobile_bg_video_class -%}nbus-{{ section.id }}__bg-video nbus-{{ section.id }}__bg-video--mobile{%- endcapture -%}
+      {%- capture single_bg_video_class -%}nbus-{{ section.id }}__bg-video{%- endcapture -%}
+
+      {%- if main_video != blank -%}
+        {%- if section.settings.background_video != blank and section.settings.background_video_mobile != blank -%}
+          {{
+            section.settings.background_video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: desktop_bg_video_class
+          }}
+
+          {{
+            section.settings.background_video_mobile
+            | video_tag:
+              image_size: '900x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: mobile_bg_video_class
+          }}
+        {%- else -%}
+          {{
+            main_video
+            | video_tag:
+              image_size: '1920x',
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              class: single_bg_video_class
+          }}
+        {%- endif -%}
+      {%- endif -%}
+
+    {%- elsif bg_type == 'image' -%}
+      {%- if section.settings.background_image != blank -%}
+        {%- if section.settings.background_image_mobile != blank -%}
+          <picture>
+            <source media="(min-width: 750px)" srcset="{{ section.settings.background_image | image_url: width: 1920 }}">
+            <img
+              src="{{ section.settings.background_image_mobile | image_url: width: 900 }}"
+              alt="{{ section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ section.settings.background_image_mobile.width }}"
+              height="{{ section.settings.background_image_mobile.height }}"
+            >
+          </picture>
+        {%- else -%}
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1920 }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ section.settings.background_image.width }}"
+            height="{{ section.settings.background_image.height }}"
+          >
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.overlay_opacity > 0 -%}
+    <div class="nbus-{{ section.id }}__overlay"></div>
+  {%- endif -%}
+
+  <div class="nbus-{{ section.id }}__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.description != blank -%}
+      <div class="nbus-{{ section.id }}__header nbus-{{ section.id }}__header--{{ section.settings.text_align_desktop }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="nbus-{{ section.id }}__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="nbus-{{ section.id }}__title">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <div class="nbus-{{ section.id }}__description">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="nbus-{{ section.id }}__stage-wrap">
+      <div class="nbus-{{ section.id }}__stage" data-nbus-stage></div>
+
+      <div class="nbus-{{ section.id }}__deck" data-nbus-deck>
+        {%- if section.settings.deck_image != blank -%}
+          <img
+            class="nbus-{{ section.id }}__deck-custom"
+            src="{{ section.settings.deck_image | image_url: width: 900 }}"
+            alt="{{ section.settings.deck_text | escape }}"
+            loading="lazy"
+            width="{{ section.settings.deck_image.width }}"
+            height="{{ section.settings.deck_image.height }}"
+          >
+        {%- else -%}
+          <div class="nbus-{{ section.id }}__deck-built">
+            <div class="nbus-{{ section.id }}__deck-paper"></div>
+            <div class="nbus-{{ section.id }}__deck-paper"></div>
+            <div class="nbus-{{ section.id }}__deck-main">
+              <span class="nbus-{{ section.id }}__deck-label">{{ section.settings.deck_text }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="nbus-{{ section.id }}__sources" hidden>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.photo != blank -%}
+            <div
+              data-nbus-source
+              data-img="{{ block.settings.photo | image_url: width: 1000 }}"
+              data-alt="{{ block.settings.alt | default: block.settings.title | escape }}"
+              data-username="{{ block.settings.username | escape }}"
+              data-tag="{{ block.settings.tag_text | escape }}"
+              data-title="{{ block.settings.title | escape }}"
+              data-link="{{ block.settings.link | escape }}"
+              data-new-window="{{ block.settings.link_new_window }}"
+              {{ block.shopify_attributes }}
+            ></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.settings.button_text != blank -%}
+      <div class="nbus-{{ section.id }}__controls">
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="nbus-{{ section.id }}__button"
+          {% if section.settings.button_new_window %}target="_blank" rel="noopener noreferrer"{% endif %}
+        >
+          {{ section.settings.button_text }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const initScatter = (root) => {
+      if (!root || root.dataset.nbusInitialized === 'true') return;
+      root.dataset.nbusInitialized = 'true';
+
+      const stage = root.querySelector('[data-nbus-stage]');
+      const sourceEls = Array.from(root.querySelectorAll('[data-nbus-source]'));
+
+      if (!stage) return;
+
+      const sources = sourceEls
+        .map((el, index) => ({
+          index,
+          img: el.dataset.img || '',
+          alt: el.dataset.alt || '',
+          username: el.dataset.username || '',
+          tag: el.dataset.tag || '',
+          title: el.dataset.title || '',
+          link: el.dataset.link || '',
+          newWindow: el.dataset.newWindow === 'true'
+        }))
+        .filter(item => item.img);
+
+      if (!sources.length) {
+        stage.innerHTML = '<div class="nbus-{{ section.id }}__empty">请添加 UGC 图片小组件</div>';
+        return;
+      }
+
+      const isMobile = () => window.matchMedia('(max-width: 749px)').matches;
+
+      const getDisplayCount = () => {
+        const count = isMobile()
+          ? Number(root.dataset.displayCountMobile || 5)
+          : Number(root.dataset.displayCountDesktop || 7);
+
+        return Math.min(Math.max(count, 1), sources.length);
+      };
+
+      const updateEnabled = root.dataset.updateEnabled === 'true';
+      const updateInterval = Math.max(Number(root.dataset.updateInterval || 4), 2) * 1000;
+      const pauseHover = root.dataset.pauseHover === 'true';
+
+      let activeIndexes = new Set();
+      let visibleCards = [];
+      let queue = [];
+      let timer = null;
+      let started = false;
+
+      const shuffle = (array) => {
+        const copy = [...array];
+
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+
+        return copy;
+      };
+
+      const refillQueue = () => {
+        queue = shuffle(sources.map(item => item.index));
+      };
+
+      const takeNextIndex = (excludeIndex = null) => {
+        for (let i = 0; i < queue.length; i++) {
+          const idx = queue[i];
+
+          if (!activeIndexes.has(idx) && idx !== excludeIndex) {
+            queue.splice(i, 1);
+            activeIndexes.add(idx);
+            return idx;
+          }
+        }
+
+        refillQueue();
+
+        for (let i = 0; i < queue.length; i++) {
+          const idx = queue[i];
+
+          if (!activeIndexes.has(idx) && idx !== excludeIndex) {
+            queue.splice(i, 1);
+            activeIndexes.add(idx);
+            return idx;
+          }
+        }
+
+        return null;
+      };
+
+      const getSourceByIndex = (index) => sources.find(item => item.index === index);
+
+      const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+      const getDeckHomeOffset = (pos) => {
+        const stageRect = stage.getBoundingClientRect();
+        const stageW = Math.max(stageRect.width, 1);
+        const stageH = Math.max(stageRect.height, 1);
+
+        const finalX = stageRect.left + stageW * pos.x / 100;
+        const finalY = stageRect.top + stageH * pos.y / 100;
+
+        const deck = root.querySelector('[data-nbus-deck]');
+        const deckRect = deck ? deck.getBoundingClientRect() : null;
+
+        if (deckRect && deckRect.width > 0 && deckRect.height > 0) {
+          const deckX = deckRect.left + deckRect.width / 2;
+          const deckY = deckRect.top + deckRect.height / 2;
+
+          return {
+            x: deckX - finalX,
+            y: deckY - finalY
+          };
+        }
+
+        return {
+          x: stageRect.left + stageW * 0.5 - finalX,
+          y: stageRect.top + stageH * 0.9 - finalY
+        };
+      };
+
+      const getRandomPosition = (ignoreCard = null) => {
+        const mobile = isMobile();
+
+        const xMin = mobile ? 14 : 8;
+        const xMax = mobile ? 86 : 92;
+        const yMin = mobile ? 14 : 10;
+        const yMax = mobile ? 86 : 88;
+
+        const minDistance = mobile
+          ? {{ section.settings.min_distance_mobile }}
+          : {{ section.settings.min_distance_desktop }};
+
+        const stageRect = stage.getBoundingClientRect();
+        const stageW = Math.max(stageRect.width, 1);
+        const stageH = Math.max(stageRect.height, 1);
+
+        const deck = root.querySelector('[data-nbus-deck]');
+        const deckRect = deck ? deck.getBoundingClientRect() : null;
+        const avoidDeck = {{ section.settings.avoid_deck_area | json }};
+        const showDeck = {{ section.settings.show_deck | json }};
+
+        const deckPadding = mobile
+          ? {{ section.settings.deck_safe_padding_mobile }}
+          : {{ section.settings.deck_safe_padding_desktop }};
+
+        const existing = visibleCards
+          .filter(card => card !== ignoreCard && card._nbusPos)
+          .map(card => card._nbusPos);
+
+        const isAwayFromDeck = (pos) => {
+          if (!deckRect || !avoidDeck || !showDeck) return true;
+
+          const px = stageRect.left + stageW * pos.x / 100;
+          const py = stageRect.top + stageH * pos.y / 100;
+
+          return !(
+            px > deckRect.left - deckPadding &&
+            px < deckRect.right + deckPadding &&
+            py > deckRect.top - deckPadding &&
+            py < deckRect.bottom + deckPadding
+          );
+        };
+
+        let best = null;
+        let bestScore = -Infinity;
+
+        for (let attempt = 0; attempt < 140; attempt++) {
+          const pos = {
+            x: randomBetween(xMin, xMax),
+            y: randomBetween(yMin, yMax)
+          };
+
+          if (!isAwayFromDeck(pos)) continue;
+
+          let nearest = Infinity;
+
+          existing.forEach(old => {
+            const dx = (pos.x - old.x) * stageW / 100;
+            const dy = (pos.y - old.y) * stageH / 100;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            nearest = Math.min(nearest, distance);
+          });
+
+          if (!existing.length) nearest = 9999;
+
+          const edgeScore =
+            Math.min(pos.x - xMin, xMax - pos.x) +
+            Math.min(pos.y - yMin, yMax - pos.y);
+
+          const score = nearest + edgeScore * 1.1;
+
+          if (score > bestScore) {
+            bestScore = score;
+            best = pos;
+          }
+
+          if (nearest >= minDistance) {
+            return pos;
+          }
+        }
+
+        return best || { x: 50, y: 50 };
+      };
+
+      const applyRandomStyle = (card, pos) => {
+        const mobile = isMobile();
+
+        const rotationRange = mobile
+          ? {{ section.settings.rotation_mobile }}
+          : {{ section.settings.rotation_desktop }};
+
+        const scaleMin = mobile
+          ? {{ section.settings.scale_min_mobile | divided_by: 100.0 }}
+          : {{ section.settings.scale_min_desktop | divided_by: 100.0 }};
+
+        const scaleMax = mobile
+          ? {{ section.settings.scale_max_mobile | divided_by: 100.0 }}
+          : {{ section.settings.scale_max_desktop | divided_by: 100.0 }};
+
+        const rotate = randomBetween(-rotationRange, rotationRange);
+        const scale = randomBetween(scaleMin, scaleMax);
+        const home = getDeckHomeOffset(pos);
+
+        const deckRotate = mobile
+          ? {{ section.settings.deck_rotate_mobile }}
+          : {{ section.settings.deck_rotate_desktop }};
+
+        card._nbusPos = pos;
+        card.style.setProperty('--x', `${pos.x}%`);
+        card.style.setProperty('--y', `${pos.y}%`);
+        card.style.setProperty('--r', `${rotate}deg`);
+        card.style.setProperty('--s', scale);
+        card.style.setProperty('--z', String(Math.floor(randomBetween(2, 40))));
+        card.style.setProperty('--home-x', `${home.x}px`);
+        card.style.setProperty('--home-y', `${home.y}px`);
+        card.style.setProperty('--deck-r', `${deckRotate}deg`);
+      };
+
+      const fillCard = (card, source) => {
+        card.dataset.sourceIndex = String(source.index);
+        card.dataset.link = source.link || '';
+        card.dataset.newWindow = source.newWindow ? 'true' : 'false';
+        card.classList.toggle('is-clickable', Boolean(source.link));
+
+        card.innerHTML = '';
+
+        const media = document.createElement('div');
+        media.className = 'nbus-{{ section.id }}__photo-media';
+
+        const img = document.createElement('img');
+        img.src = source.img;
+        img.alt = source.alt || source.title || 'UGC photo';
+        img.loading = 'lazy';
+
+        media.appendChild(img);
+        card.appendChild(media);
+
+        if (source.username || source.tag || source.title) {
+          const content = document.createElement('div');
+          content.className = 'nbus-{{ section.id }}__photo-content';
+
+          if (source.username || source.tag) {
+            const meta = document.createElement('div');
+            meta.className = 'nbus-{{ section.id }}__photo-meta';
+
+            if (source.username) {
+              const username = document.createElement('span');
+              username.className = 'nbus-{{ section.id }}__username';
+              username.textContent = source.username;
+              meta.appendChild(username);
+            }
+
+            if (source.tag) {
+              const tag = document.createElement('span');
+              tag.className = 'nbus-{{ section.id }}__tag';
+              tag.textContent = source.tag;
+              meta.appendChild(tag);
+            }
+
+            content.appendChild(meta);
+          }
+
+          if (source.title) {
+            const title = document.createElement('h3');
+            title.className = 'nbus-{{ section.id }}__photo-title';
+            title.textContent = source.title;
+            content.appendChild(title);
+          }
+
+          card.appendChild(content);
+        }
+      };
+
+      const createCard = (sourceIndex, delay = 0) => {
+        const source = getSourceByIndex(sourceIndex);
+
+        if (!source) return null;
+
+        const card = document.createElement('div');
+        card.className = 'nbus-{{ section.id }}__photo';
+
+        fillCard(card, source);
+        applyRandomStyle(card, getRandomPosition());
+
+        card.addEventListener('click', () => {
+          const link = card.dataset.link;
+
+          if (!link) return;
+
+          if (card.dataset.newWindow === 'true') {
+            window.open(link, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = link;
+          }
+        });
+
+        stage.appendChild(card);
+        visibleCards.push(card);
+
+        window.setTimeout(() => {
+          card.classList.add('is-in');
+        }, delay);
+
+        return card;
+      };
+
+      const replaceOne = () => {
+        if (!started || visibleCards.length === 0) return;
+        if (sources.length <= visibleCards.length) return;
+
+        const target = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+        const oldIndex = Number(target.dataset.sourceIndex);
+
+        activeIndexes.delete(oldIndex);
+
+        target.classList.remove('is-in');
+        target.classList.add('is-leaving');
+
+        window.setTimeout(() => {
+          const nextIndex = takeNextIndex(oldIndex);
+
+          if (nextIndex === null) {
+            activeIndexes.add(oldIndex);
+            target.classList.remove('is-leaving');
+            target.classList.add('is-in');
+            return;
+          }
+
+          const source = getSourceByIndex(nextIndex);
+
+          if (!source) return;
+
+          fillCard(target, source);
+          applyRandomStyle(target, getRandomPosition(target));
+
+          target.classList.remove('is-leaving');
+          void target.offsetWidth;
+
+          window.requestAnimationFrame(() => {
+            target.classList.add('is-in');
+          });
+        }, {{ section.settings.leave_duration }});
+      };
+
+      const startTimer = () => {
+        if (!updateEnabled || sources.length <= visibleCards.length) return;
+
+        stopTimer();
+        timer = window.setInterval(replaceOne, updateInterval);
+      };
+
+      const stopTimer = () => {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const start = () => {
+        if (started) return;
+
+        started = true;
+        root.classList.add('is-active');
+        refillQueue();
+
+        const count = getDisplayCount();
+
+        for (let i = 0; i < count; i++) {
+          const index = takeNextIndex();
+
+          if (index !== null) {
+            createCard(index, {{ section.settings.initial_stagger }} * i);
+          }
+        }
+
+        startTimer();
+      };
+
+      const rebuildForResize = () => {
+        if (!started) return;
+
+        visibleCards.forEach(card => {
+          applyRandomStyle(card, getRandomPosition(card));
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              start();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: {{ section.settings.trigger_threshold | divided_by: 100.0 }} });
+
+        observer.observe(root);
+      } else {
+        start();
+      }
+
+      if (pauseHover) {
+        root.addEventListener('mouseenter', stopTimer);
+        root.addEventListener('mouseleave', startTimer);
+      }
+
+      let resizeTimer = null;
+
+      window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(rebuildForResize, 220);
+      });
+    };
+
+    const initAllScatter = (scope = document) => {
+      scope.querySelectorAll('[data-nbus-root]').forEach(initScatter);
+    };
+
+    document.addEventListener('DOMContentLoaded', () => initAllScatter());
+
+    document.addEventListener('shopify:section:load', (event) => {
+      initAllScatter(event.target);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "NoimptBBao UGC P3",
+  "tag": "section",
+  "class": "noimptbbao-ugc-p3",
+  "settings": [
+    {
+      "type": "header",
+      "content": "内容设置"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "小标题",
+      "default": "UGC MOMENTS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "主标题",
+      "default": "Real moments from our community"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "描述",
+      "default": "A living wall of real routines, creator moments, and skincare details shared by our community."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "View all UGC"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_new_window",
+      "label": "按钮新窗口打开",
+      "default": false
+    },
+
+    {
+      "type": "header",
+      "content": "背景设置"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "背景类型",
+      "options": [
+        {
+          "value": "color",
+          "label": "纯色"
+        },
+        {
+          "value": "image",
+          "label": "图片"
+        },
+        {
+          "value": "video",
+          "label": "视频"
+        }
+      ],
+      "default": "color"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "背景纯色",
+      "default": "#f6eee5"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "背景图片（PC）"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "背景图片（移动端）"
+    },
+    {
+      "type": "video",
+      "id": "background_video",
+      "label": "背景视频（PC）"
+    },
+    {
+      "type": "video",
+      "id": "background_video_mobile",
+      "label": "背景视频（移动端）"
+    },
+    {
+      "type": "select",
+      "id": "bg_position_desktop",
+      "label": "背景位置（PC）",
+      "options": [
+        {
+          "value": "top left",
+          "label": "左上"
+        },
+        {
+          "value": "top center",
+          "label": "上中"
+        },
+        {
+          "value": "top right",
+          "label": "右上"
+        },
+        {
+          "value": "center left",
+          "label": "左中"
+        },
+        {
+          "value": "center center",
+          "label": "居中"
+        },
+        {
+          "value": "center right",
+          "label": "右中"
+        },
+        {
+          "value": "bottom left",
+          "label": "左下"
+        },
+        {
+          "value": "bottom center",
+          "label": "下中"
+        },
+        {
+          "value": "bottom right",
+          "label": "右下"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "bg_position_mobile",
+      "label": "背景位置（移动端）",
+      "options": [
+        {
+          "value": "top left",
+          "label": "左上"
+        },
+        {
+          "value": "top center",
+          "label": "上中"
+        },
+        {
+          "value": "top right",
+          "label": "右上"
+        },
+        {
+          "value": "center left",
+          "label": "左中"
+        },
+        {
+          "value": "center center",
+          "label": "居中"
+        },
+        {
+          "value": "center right",
+          "label": "右中"
+        },
+        {
+          "value": "bottom left",
+          "label": "左下"
+        },
+        {
+          "value": "bottom center",
+          "label": "下中"
+        },
+        {
+          "value": "bottom right",
+          "label": "右下"
+        }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "遮罩颜色",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "遮罩透明度",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+
+    {
+      "type": "header",
+      "content": "随机显示逻辑"
+    },
+    {
+      "type": "range",
+      "id": "display_count_desktop",
+      "label": "PC 同时显示照片数量",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "display_count_mobile",
+      "label": "移动端同时显示照片数量",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "min_distance_desktop",
+      "label": "PC 照片最小间距",
+      "min": 80,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "min_distance_mobile",
+      "label": "移动端照片最小间距",
+      "min": 60,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 110
+    },
+    {
+      "type": "checkbox",
+      "id": "allow_soft_overlap",
+      "label": "允许照片轻微重叠",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "avoid_deck_area",
+      "label": "照片避开 UGC 盒子",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "deck_safe_padding_desktop",
+      "label": "PC UGC 盒子安全距离",
+      "min": 40,
+      "max": 220,
+      "step": 10,
+      "unit": "px",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "deck_safe_padding_mobile",
+      "label": "移动端 UGC 盒子安全距离",
+      "min": 30,
+      "max": 180,
+      "step": 10,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_random_update",
+      "label": "开启随机替换照片",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "update_interval",
+      "label": "每隔几秒替换一张",
+      "min": 2,
+      "max": 15,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "鼠标悬停暂停替换",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "initial_stagger",
+      "label": "初次飞出间隔",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "unit": "ms",
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "trigger_threshold",
+      "label": "滚动到多少开始动画",
+      "min": 5,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    },
+
+    {
+      "type": "header",
+      "content": "照片动画"
+    },
+    {
+      "type": "range",
+      "id": "enter_duration",
+      "label": "照片进入动画时长",
+      "min": 300,
+      "max": 1600,
+      "step": 100,
+      "unit": "ms",
+      "default": 900
+    },
+    {
+      "type": "range",
+      "id": "leave_duration",
+      "label": "照片回到盒子动画时长",
+      "min": 200,
+      "max": 1200,
+      "step": 100,
+      "unit": "ms",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "rotation_desktop",
+      "label": "PC 照片随机旋转范围",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "deg",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "rotation_mobile",
+      "label": "移动端照片随机旋转范围",
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "unit": "deg",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "scale_min_desktop",
+      "label": "PC 最小随机缩放",
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 86
+    },
+    {
+      "type": "range",
+      "id": "scale_max_desktop",
+      "label": "PC 最大随机缩放",
+      "min": 100,
+      "max": 130,
+      "step": 1,
+      "unit": "%",
+      "default": 110
+    },
+    {
+      "type": "range",
+      "id": "scale_min_mobile",
+      "label": "移动端最小随机缩放",
+      "min": 70,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 82
+    },
+    {
+      "type": "range",
+      "id": "scale_max_mobile",
+      "label": "移动端最大随机缩放",
+      "min": 100,
+      "max": 120,
+      "step": 1,
+      "unit": "%",
+      "default": 104
+    },
+
+    {
+      "type": "header",
+      "content": "区域尺寸"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "最大宽度",
+      "min": 900,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1480
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "label": "PC 最小高度",
+      "min": 420,
+      "max": 980,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "移动端最小高度",
+      "min": 420,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 680
+    },
+    {
+      "type": "range",
+      "id": "stage_height_desktop",
+      "label": "PC 照片区域高度",
+      "min": 360,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "default": 540
+    },
+    {
+      "type": "range",
+      "id": "stage_height_mobile",
+      "label": "移动端照片区域高度",
+      "min": 360,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "stage_radius",
+      "label": "照片区域圆角",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "side_padding_desktop",
+      "label": "PC 左右留白",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "side_padding_mobile",
+      "label": "移动端左右留白",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+
+    {
+      "type": "header",
+      "content": "照片卡片"
+    },
+    {
+      "type": "select",
+      "id": "photo_ratio",
+      "label": "照片比例",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "1:1 方图"
+        },
+        {
+          "value": "4 / 5",
+          "label": "4:5 竖图"
+        },
+        {
+          "value": "3 / 4",
+          "label": "3:4 竖图"
+        },
+        {
+          "value": "9 / 16",
+          "label": "9:16 短视频感"
+        },
+        {
+          "value": "16 / 10",
+          "label": "16:10 横图"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "range",
+      "id": "card_width_desktop",
+      "label": "PC 照片宽度",
+      "min": 140,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 230
+    },
+    {
+      "type": "range",
+      "id": "card_width_mobile",
+      "label": "移动端照片宽度",
+      "min": 120,
+      "max": 260,
+      "step": 10,
+      "unit": "px",
+      "default": 170
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "照片圆角",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "PC 卡片内边距",
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "移动端卡片内边距",
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "text_padding_top",
+      "label": "照片文字上间距",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mobile_text",
+      "label": "移动端显示照片文字",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "shadow_y",
+      "label": "阴影下移",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "shadow_blur",
+      "label": "阴影模糊",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "shadow_opacity",
+      "label": "阴影透明度",
+      "min": 0,
+      "max": 45,
+      "step": 1,
+      "unit": "%",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "username_size",
+      "label": "用户名字号",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "tag_size",
+      "label": "标签字号",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 11
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "label": "照片标题字号",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_title_lines",
+      "label": "照片标题最多行数",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+
+    {
+      "type": "header",
+      "content": "UGC 盒子装饰"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_deck",
+      "label": "显示 UGC 盒子",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "deck_image",
+      "label": "UGC 盒子自定义图片",
+      "info": "上传后会替代左下角默认的 UGC 盒子，建议上传透明 PNG"
+    },
+    {
+      "type": "text",
+      "id": "deck_text",
+      "label": "UGC 盒子文字",
+      "default": "UGC"
+    },
+    {
+      "type": "color",
+      "id": "deck_color",
+      "label": "UGC 盒子颜色",
+      "default": "#fffaf5"
+    },
+    {
+      "type": "color",
+      "id": "deck_text_color",
+      "label": "UGC 盒子文字颜色",
+      "default": "#6d5c50"
+    },
+    {
+      "type": "range",
+      "id": "deck_width_desktop",
+      "label": "PC UGC 盒子宽度",
+      "min": 80,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "range",
+      "id": "deck_height_desktop",
+      "label": "PC UGC 盒子高度",
+      "min": 60,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 190
+    },
+    {
+      "type": "range",
+      "id": "deck_left_desktop",
+      "label": "PC UGC 盒子左距离",
+      "min": 0,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "deck_bottom_desktop",
+      "label": "PC UGC 盒子下距离",
+      "min": 0,
+      "max": 260,
+      "step": 10,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "deck_width_mobile",
+      "label": "移动端 UGC 盒子宽度",
+      "min": 70,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "range",
+      "id": "deck_height_mobile",
+      "label": "移动端 UGC 盒子高度",
+      "min": 50,
+      "max": 240,
+      "step": 10,
+      "unit": "px",
+      "default": 140
+    },
+    {
+      "type": "range",
+      "id": "deck_bottom_mobile",
+      "label": "移动端 UGC 盒子下距离",
+      "min": 0,
+      "max": 180,
+      "step": 10,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "deck_rotate_desktop",
+      "label": "PC UGC 盒子旋转角度",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "deg",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "deck_rotate_mobile",
+      "label": "移动端 UGC 盒子旋转角度",
+      "min": -30,
+      "max": 30,
+      "step": 1,
+      "unit": "deg",
+      "default": 0
+    },
+
+    {
+      "type": "header",
+      "content": "标题样式"
+    },
+    {
+      "type": "select",
+      "id": "text_align_desktop",
+      "label": "PC 文字对齐",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_align_mobile",
+      "label": "移动端文字对齐",
+      "options": [
+        {
+          "value": "left",
+          "label": "左对齐"
+        },
+        {
+          "value": "center",
+          "label": "居中"
+        },
+        {
+          "value": "right",
+          "label": "右对齐"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom_desktop",
+      "label": "PC 标题下间距",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom_mobile",
+      "label": "移动端标题下间距",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size_desktop",
+      "label": "PC 小标题字号",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size_mobile",
+      "label": "移动端小标题字号",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "title_size_desktop",
+      "label": "PC 主标题字号",
+      "min": 24,
+      "max": 76,
+      "step": 1,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "title_size_mobile",
+      "label": "移动端主标题字号",
+      "min": 22,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "title_weight",
+      "label": "主标题字重",
+      "min": 400,
+      "max": 900,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "description_size_desktop",
+      "label": "PC 描述字号",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_size_mobile",
+      "label": "移动端描述字号",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "label": "描述最大宽度",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 620
+    },
+
+    {
+      "type": "header",
+      "content": "按钮样式"
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top_desktop",
+      "label": "PC 按钮上间距",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_margin_top_mobile",
+      "label": "移动端按钮上间距",
+      "min": 0,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_height",
+      "label": "按钮高度",
+      "min": 32,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "button_padding_x",
+      "label": "按钮左右内边距",
+      "min": 16,
+      "max": 70,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "按钮圆角",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "button_size",
+      "label": "按钮字号",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+
+    {
+      "type": "header",
+      "content": "颜色"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "标题颜色",
+      "default": "#2f2924"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "描述颜色",
+      "default": "#64584f"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "弱化文字颜色",
+      "default": "#807064"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "照片卡片背景",
+      "default": "#fffaf5"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "照片文字颜色",
+      "default": "#2f2924"
+    },
+    {
+      "type": "color",
+      "id": "tag_bg_color",
+      "label": "标签背景色",
+      "default": "#f0dfd1"
+    },
+    {
+      "type": "color",
+      "id": "tag_text_color",
+      "label": "标签文字颜色",
+      "default": "#594a40"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "按钮背景色",
+      "default": "#2f2924"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "按钮文字颜色",
+      "default": "#ffffff"
+    },
+
+    {
+      "type": "header",
+      "content": "间距"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "PC 上内边距",
+      "min": 0,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "PC 下内边距",
+      "min": 0,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "PC 上外边距",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "PC 下外边距",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "移动端上内边距",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "移动端下内边距",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "移动端上外边距",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "移动端下外边距",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+
+    {
+      "type": "header",
+      "content": "响应式显示"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_mobile",
+      "label": "移动端显示",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_on_desktop",
+      "label": "PC 显示",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ugc_photo",
+      "name": "UGC 照片",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "UGC 照片"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "图片 Alt 文本"
+        },
+        {
+          "type": "text",
+          "id": "username",
+          "label": "用户名",
+          "default": "@creator.name"
+        },
+        {
+          "type": "text",
+          "id": "tag_text",
+          "label": "标签文字",
+          "default": "Eye Care"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "照片标题",
+          "default": "Real skincare routine moment"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "点击照片跳转链接"
+        },
+        {
+          "type": "checkbox",
+          "id": "link_new_window",
+          "label": "链接新窗口打开",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "NoimptBBao UGC P3",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "ugc_photo",
+          "settings": {
+            "username": "@amanda.skin",
+            "tag_text": "Eye Patches",
+            "title": "Cooling under-eye routine"
+          }
+        },
+        {
+          "type": "ugc_photo",
+          "settings": {
+            "username": "@dailyglow",
+            "tag_text": "Eye Serum",
+            "title": "Morning skincare prep"
+          }
+        },
+        {
+          "type": "ugc_photo",
+          "settings": {
+            "username": "@skinritual",
+            "tag_text": "Micro-Needle",
+            "title": "Night repair ritual"
+          }
+        },
+        {
+          "type": "ugc_photo",
+          "settings": {
+            "username": "@softbeauty",
+            "tag_text": "Eye Cream",
+            "title": "Simple evening care"
+          }
+        },
+        {
+          "type": "ugc_photo",
+          "settings": {
+            "username": "@glowdiary",
+            "tag_text": "Routine",
+            "title": "Real creator moment"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

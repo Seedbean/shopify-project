@@ -1,0 +1,92 @@
+{%- doc -%}
+  Renders the footer right-panel brand block: logo, social icons, and optional Trustpilot rating.
+
+  @param {object} block - Shopify block object (type: right_panel)
+{%- enddoc -%}
+
+<div class="footer__brand-panel flex flex-col gap-4" style="margin-bottom:{{ block.settings.spacing_below }}px;" {{ block.shopify_attributes }}>
+
+  {%- comment %} Logo or shop name {%- endcomment %}
+  {%- if block.settings.logo -%}
+    <p class="leading-none">
+      <a href="{{ routes.root_url }}">
+        <span class="sr-only">{{ shop.name }}</span>
+        {%- assign logo_width = block.settings.logo_height | times: block.settings.logo.aspect_ratio | round -%}
+        {%- assign max_width = block.settings.logo.width -%}
+        {%- capture sizes -%}{{ logo_width }}px{%- endcapture -%}
+        {%- capture widths -%}{{ logo_width | times: 1.5 | at_most: max_width | round }}, {{ logo_width | times: 2 | at_most: max_width }}, {{ logo_width | times: 3 | at_most: max_width }}{%- endcapture -%}
+        {%- capture style -%}--image-width: {{ logo_width }}px; --image-height: {{ block.settings.logo_height }}px;{%- endcapture -%}
+        {{- block.settings.logo | image_url: width: max_width | image_tag: loading: 'lazy', widths: widths, sizes: sizes, style: style, fetchpriority: 'low', is: 'lazy-image' -}}
+      </a>
+    </p>
+  {%- elsif block.settings.show_shop_name -%}
+    <p class="h3 font-bold leading-none">{{ shop.name }}</p>
+  {%- endif -%}
+
+  {%- comment %} Social icons {%- endcomment %}
+  {%- if block.settings.show_social -%}
+    <div class="footer__socials flex flex-wrap gap-4">
+      {%- render 'social-icons', size: 'lg', gap: '4' -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment %} Follow on shop {%- endcomment %}
+  {%- if shop.features.follow_on_shop? and block.settings.enable_follow_on_shop -%}
+    <div class="follow-on-shop">
+      {{- shop | login_button: action: 'follow' -}}
+    </div>
+  {%- endif -%}
+
+  {%- comment %} Trustpilot rating {%- endcomment %}
+  {%- if block.settings.show_trustpilot -%}
+    {%- assign tp_score = block.settings.trustpilot_score | plus: 0.0 -%}
+    <div class="footer__trustpilot flex flex-col gap-2">
+      {%- comment %} Trustpilot logo {%- endcomment %}
+      <div class="footer__trustpilot-logo flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#00B67A" aria-hidden="true">
+          <path d="M12 2l2.582 7.953H22l-6.291 4.572 2.582 7.953L12 18.906l-6.291 3.572 2.582-7.953L2 10.047h7.418z"/>
+        </svg>
+        <span class="font-semibold text-sm" style="color:#00B67A;">Trustpilot</span>
+      </div>
+
+      {%- comment %} Stars {%- endcomment %}
+      <div class="footer__trustpilot-stars flex items-center gap-1">
+        {%- assign score_floor = tp_score | floor -%}
+        {%- assign score_next = score_floor | plus: 1 -%}
+        {%- assign score_remainder = tp_score | minus: score_floor -%}
+        {%- for i in (1..5) -%}
+          {%- if i <= score_floor -%}
+            {%- assign fill = '#00B67A' -%}
+          {%- elsif i == score_next -%}
+            {%- if score_remainder >= 0.5 -%}
+              {%- assign fill = '#73CF11' -%}
+            {%- else -%}
+              {%- assign fill = '#DCDCE6' -%}
+            {%- endif -%}
+          {%- else -%}
+            {%- assign fill = '#DCDCE6' -%}
+          {%- endif -%}
+          <span style="display:inline-flex;width:24px;height:24px;background:{{ fill }};align-items:center;justify-content:center;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+              <path d="M12 2l2.582 7.953H22l-6.291 4.572 2.582 7.953L12 18.906l-6.291 3.572 2.582-7.953L2 10.047h7.418z"/>
+            </svg>
+          </span>
+        {%- endfor -%}
+      </div>
+
+      {%- comment %} Score and review count {%- endcomment %}
+      <p class="text-sm">
+        <span>TrustScore <strong>{{ block.settings.trustpilot_score }}</strong></span>
+        {%- if block.settings.trustpilot_count != blank -%}
+          <span> | </span>
+          {%- if block.settings.trustpilot_url != blank -%}
+            <a href="{{ block.settings.trustpilot_url }}" target="_blank" rel="noopener noreferrer" class="link underline">{{ block.settings.trustpilot_count }} {{ 'sections.footer.blocks.right_panel.trustpilot_reviews' | t: default: 'reviews' }}</a>
+          {%- else -%}
+            <span>{{ block.settings.trustpilot_count }} {{ 'sections.footer.blocks.right_panel.trustpilot_reviews' | t: default: 'reviews' }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </p>
+    </div>
+  {%- endif -%}
+
+</div>
