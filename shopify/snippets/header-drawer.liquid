@@ -176,21 +176,13 @@ endif
         {%- endif -%}
         <div class="drawer__footer-bottom flex items-center justify-between gap-6">
           {%- if shop.customer_accounts_enabled -%}
-            <shopify-account menu="{{ settings.customer_account_menu }}">
-              <hover-element class="button button--primary icon-with-text" slot="signed-out-avatar">
-                <span class="btn-fill" data-fill></span>
-                <span class="btn-text">
-                  {%- liquid
-                    render 'icon', icon: 'account-2', size: 'xs'
-                    if customer
-                      echo 'customer.account.title' | t
-                    else
-                      echo 'customer.login.title' | t
-                    endif
-                  -%}
-                </span>
-              </hover-element>
-            </shopify-account>
+            <a class="button button--primary icon-with-text" href="/pages/profile">
+              <span class="btn-fill" data-fill></span>
+              <span class="btn-text">
+                {%- render 'icon', icon: 'account-2', size: 'xs' -%}
+                {{- 'customer.account.title' | t -}}
+              </span>
+            </a>
           {%- endif -%}
           {%- liquid
             if section.settings.show_social

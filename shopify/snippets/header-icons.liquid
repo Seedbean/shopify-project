@@ -194,20 +194,9 @@
     {%- endif -%}
 
     {%- if show_account and shop.customer_accounts_enabled -%}
-      <shopify-account class="hidden lg:flex items-center justify-center" menu="{{ settings.customer_account_menu }}">
-        <magnet-element class="block" slot="signed-out-avatar">
-          <span class="sr-only">
-            {%- liquid
-              if customer
-                echo 'customer.account.title' | t
-              else
-                echo 'customer.login.title' | t
-              endif
-            -%}
-          </span>
-          {%- render 'icon', icon: 'account', size: section.settings.icons_size -%}
-        </magnet-element>
-      </shopify-account>
+      <a class="hidden lg:flex items-center justify-center" href="/pages/profile" is="magnet-link" aria-label="{{ 'customer.account.title' | t | escape }}">
+        {%- render 'icon', icon: 'account', size: section.settings.icons_size -%}
+      </a>
     {%- endif -%}
 
     {%- if show_cart -%}

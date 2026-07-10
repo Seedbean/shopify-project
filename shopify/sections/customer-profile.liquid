@@ -1,0 +1,343 @@
+{{ 'customer-profile.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'customer-profile.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign profile_name = 'Softrae member'
+  assign profile_email = 'Sign in to sync'
+  assign profile_initial = 'S'
+  assign profile_first_name = ''
+  assign profile_last_name = ''
+  assign profile_status = 'Login required'
+  assign profile_orders_text = 'Sign in to sync your Shopify orders.'
+  assign profile_hero_text = 'Sign in to sync your account, points, membership, and orders.'
+
+  if customer
+    assign profile_name = customer.name | default: customer.email | default: 'Softrae member'
+    assign profile_email = customer.email | default: 'Customer account connected'
+    assign profile_initial = profile_name | slice: 0 | upcase
+    assign profile_first_name = customer.first_name | default: ''
+    assign profile_last_name = customer.last_name | default: ''
+    assign profile_status = 'Synced'
+    assign profile_orders_text = 'No orders yet. Your Softrae ritual starts with the first glow.'
+    assign profile_hero_text = 'Your account is connected. Points, membership, and check-in rewards will appear here.'
+  endif
+-%}
+
+<section class="customer-profile section">
+  <div
+    class="customer-profile__shell"
+    data-profile-root
+    data-profile-api-base="{{ section.settings.api_base_url | escape }}"
+    data-profile-app-proxy-path="{{ section.settings.app_proxy_path | escape }}"
+    data-profile-shop="{{ shop.permanent_domain | escape }}"
+    data-profile-customer-id="{% if customer %}{{ customer.id }}{% endif %}"
+    data-profile-email="{{ profile_email | escape }}"
+    data-profile-address-id="{% if customer.default_address %}{{ customer.default_address.id }}{% endif %}"
+  >
+    <aside class="customer-profile__sidebar">
+      <a class="customer-profile__brand" href="{{ routes.root_url }}">SoftRae</a>
+
+      <nav class="customer-profile__nav" aria-label="Profile navigation">
+        <a class="is-active" href="/pages/profile">Profile</a>
+        <a href="#profile-orders">Orders</a>
+      </nav>
+    </aside>
+
+    <div class="customer-profile__main">
+      <header class="customer-profile__hero">
+        <div class="customer-profile__identity">
+          <div class="customer-profile__avatar" aria-hidden="true">{{ profile_initial }}</div>
+          <div>
+            <p class="customer-profile__eyebrow">Softrae Account</p>
+            <h1>{{ profile_name }}</h1>
+            <p>{{ profile_hero_text }}</p>
+          </div>
+        </div>
+
+        {%- if customer -%}
+          <a class="customer-profile__button customer-profile__button--secondary" href="{{ routes.account_logout_url }}" data-no-instant>
+            Sign out
+          </a>
+        {%- else -%}
+          <a class="customer-profile__button" href="/account/login?return_url=%2Fpages%2Fprofile">
+            Sign in
+          </a>
+        {%- endif -%}
+      </header>
+
+      <div class="customer-profile__stats">
+        <article>
+          <span>Points</span>
+          <strong data-points-balance>--</strong>
+          <p data-points-status>Loading points...</p>
+        </article>
+        <article>
+          <span>Membership</span>
+          <strong>Not active</strong>
+          <p>Your subscription status will appear here after payment integration.</p>
+        </article>
+        <article>
+          <span>Check-in</span>
+          <strong data-checkin-state>Ready</strong>
+          <p data-checkin-message>Daily check-in earns 10 points.</p>
+          <button class="customer-profile__mini-button customer-profile__mini-button--dark customer-profile__checkin-button" type="button" data-checkin-button>
+            Check in
+          </button>
+        </article>
+      </div>
+
+      <div class="customer-profile__grid">
+        <div class="customer-profile__card">
+          <div class="customer-profile__card-header">
+            <div>
+              <p class="customer-profile__section-label">Personal profile</p>
+              <h2>Contact details</h2>
+            </div>
+            <div class="customer-profile__actions">
+              <span class="customer-profile__pill">{{ profile_status }}</span>
+              <button class="customer-profile__mini-button" type="button" data-profile-edit="contact">Edit</button>
+            </div>
+          </div>
+
+          <dl class="customer-profile__details" data-profile-view="contact">
+            <div>
+              <dt>First name</dt>
+              <dd data-profile-display="firstName">{{ profile_first_name | default: 'Not set' }}</dd>
+            </div>
+            <div>
+              <dt>Last name</dt>
+              <dd data-profile-display="lastName">{{ profile_last_name | default: 'Not set' }}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd data-profile-display="email">{{ profile_email }}</dd>
+            </div>
+          </dl>
+
+          <form class="customer-profile__form" data-profile-form="contact" hidden>
+            <div class="customer-profile__form-grid">
+              <label>
+                <span>First name</span>
+                <input type="text" name="firstName" value="{{ profile_first_name | escape }}" autocomplete="given-name" required>
+              </label>
+              <label>
+                <span>Last name</span>
+                <input type="text" name="lastName" value="{{ profile_last_name | escape }}" autocomplete="family-name" required>
+              </label>
+            </div>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" value="{{ profile_email | escape }}" autocomplete="email">
+            </label>
+            <div class="customer-profile__form-actions">
+              <button class="customer-profile__mini-button customer-profile__mini-button--dark" type="submit">Save</button>
+              <button class="customer-profile__mini-button" type="button" data-profile-cancel="contact">Cancel</button>
+            </div>
+            <p class="customer-profile__form-note" data-profile-note="contact" hidden>Saved on this page. Backend sync will be connected next.</p>
+          </form>
+        </div>
+
+        <div class="customer-profile__card">
+          <div class="customer-profile__card-header">
+            <div>
+              <p class="customer-profile__section-label">Default address</p>
+              <h2>Shipping profile</h2>
+            </div>
+            <div class="customer-profile__actions">
+              <span class="customer-profile__pill">Multiple addresses</span>
+              <button class="customer-profile__mini-button" type="button" data-profile-add-address>Add address</button>
+            </div>
+          </div>
+
+          <div class="customer-profile__address-list" data-profile-view="address">
+            {%- if customer.addresses.size > 0 -%}
+              {%- for address in customer.addresses -%}
+                <article class="customer-profile__address-item">
+                  <div>
+                    <strong>
+                      {{ address.first_name }} {{ address.last_name }}
+                      {%- if address == customer.default_address -%}
+                        <span>Default</span>
+                      {%- endif -%}
+                    </strong>
+                    <p>{{ address | format_address }}</p>
+                  </div>
+                  <button
+                    class="customer-profile__mini-button"
+                    type="button"
+                    data-profile-edit-address
+                    data-address-id="{{ address.id }}"
+                    data-address-first-name="{{ address.first_name | escape }}"
+                    data-address-last-name="{{ address.last_name | escape }}"
+                    data-address-company="{{ address.company | escape }}"
+                    data-address-address1="{{ address.address1 | escape }}"
+                    data-address-address2="{{ address.address2 | escape }}"
+                    data-address-city="{{ address.city | escape }}"
+                    data-address-province="{{ address.province | escape }}"
+                    data-address-country="{{ address.country | escape }}"
+                    data-address-zip="{{ address.zip | escape }}"
+                    data-address-phone="{{ address.phone | escape }}"
+                    data-address-default="{% if address == customer.default_address %}true{% else %}false{% endif %}"
+                  >
+                    Edit
+                  </button>
+                </article>
+              {%- endfor -%}
+            {%- else -%}
+              <div class="customer-profile__empty">
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"></path>
+                    <circle cx="12" cy="10" r="2.5"></circle>
+                  </svg>
+                </span>
+                <p>No addresses added yet.</p>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <form class="customer-profile__form" data-profile-form="address" hidden>
+            <input type="hidden" name="addressId" value="{% if customer.default_address %}{{ customer.default_address.id }}{% endif %}">
+            <div class="customer-profile__form-grid">
+              <label>
+                <span>First name</span>
+                <input type="text" name="firstName" value="{% if customer.default_address %}{{ customer.default_address.first_name | escape }}{% endif %}" autocomplete="given-name">
+              </label>
+              <label>
+                <span>Last name</span>
+                <input type="text" name="lastName" value="{% if customer.default_address %}{{ customer.default_address.last_name | escape }}{% endif %}" autocomplete="family-name">
+              </label>
+            </div>
+            <label>
+              <span>Company</span>
+              <input type="text" name="company" value="{% if customer.default_address %}{{ customer.default_address.company | escape }}{% endif %}" autocomplete="organization">
+            </label>
+            <label>
+              <span>Address line 1</span>
+              <input
+                type="text"
+                name="address1"
+                value="{% if customer.default_address %}{{ customer.default_address.address1 | escape }}{% endif %}"
+                autocomplete="address-line1"
+                placeholder="Street address, P.O. box, company name"
+                required
+              >
+            </label>
+            <label>
+              <span>Apartment, suite, etc.</span>
+              <input type="text" name="address2" value="{% if customer.default_address %}{{ customer.default_address.address2 | escape }}{% endif %}" autocomplete="address-line2">
+            </label>
+            <div class="customer-profile__form-grid">
+              <label>
+                <span>City</span>
+                <input type="text" name="city" value="{% if customer.default_address %}{{ customer.default_address.city | escape }}{% endif %}" autocomplete="address-level2" required>
+              </label>
+              <label>
+                <span>State / Province</span>
+                <input type="text" name="province" value="{% if customer.default_address %}{{ customer.default_address.province | escape }}{% endif %}" autocomplete="address-level1">
+              </label>
+            </div>
+            <div class="customer-profile__form-grid">
+              <label>
+                <span>Country / Region</span>
+                <input type="text" name="country" value="{% if customer.default_address %}{{ customer.default_address.country | escape }}{% endif %}" autocomplete="country-name" required>
+              </label>
+              <label>
+                <span>ZIP / Postal code</span>
+                <input type="text" name="zip" value="{% if customer.default_address %}{{ customer.default_address.zip | escape }}{% endif %}" autocomplete="postal-code" required>
+              </label>
+            </div>
+            <label>
+              <span>Phone</span>
+              <input type="tel" name="phone" value="{% if customer.default_address %}{{ customer.default_address.phone | escape }}{% endif %}" autocomplete="tel">
+            </label>
+            <label class="customer-profile__checkbox">
+              <input type="checkbox" name="defaultAddress" {% if customer.default_address %}checked{% endif %}>
+              <span>Set as default shipping address</span>
+            </label>
+            <div class="customer-profile__form-actions">
+              <button class="customer-profile__mini-button customer-profile__mini-button--dark" type="submit">Save</button>
+              <button class="customer-profile__mini-button" type="button" data-profile-cancel="address">Cancel</button>
+            </div>
+            <p class="customer-profile__form-note" data-profile-note="address" hidden>Saved on this page. Backend sync will be connected next.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="customer-profile__card customer-profile__social">
+        <div class="customer-profile__card-header">
+          <div>
+            <p class="customer-profile__section-label">Social connections</p>
+            <h2>Bind social accounts</h2>
+          </div>
+          <span class="customer-profile__pill">Optional</span>
+        </div>
+
+        <div class="customer-profile__social-list">
+          <div class="customer-profile__social-item">
+            <span class="customer-profile__social-icon" aria-hidden="true">f</span>
+            <div>
+              <strong>Facebook</strong>
+              <p>Connect Facebook to unlock future social rewards and referral tracking.</p>
+            </div>
+            <a class="customer-profile__social-action" href="#" aria-disabled="true">Connect</a>
+          </div>
+
+          <div class="customer-profile__social-item">
+            <span class="customer-profile__social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="5" y="5" width="14" height="14" rx="4"></rect>
+                <circle cx="12" cy="12" r="3.2"></circle>
+                <path stroke-linecap="round" d="M16.4 7.8h.01"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Instagram</strong>
+              <p>Connect Instagram to support campaign tasks, posts, and member perks.</p>
+            </div>
+            <a class="customer-profile__social-action" href="#" aria-disabled="true">Connect</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer-profile__card customer-profile__orders" id="profile-orders">
+        <div class="customer-profile__card-header">
+          <div>
+            <p class="customer-profile__section-label">Order history</p>
+            <h2>Recent orders</h2>
+          </div>
+        </div>
+
+        <div class="customer-profile__empty customer-profile__empty--wide">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10l-.8 10.2A2 2 0 0 1 14.2 20H9.8a2 2 0 0 1-2-1.8L7 8Z"></path>
+              <path stroke-linecap="round" d="M9 8a3 3 0 0 1 6 0"></path>
+            </svg>
+          </span>
+          <p>{{ profile_orders_text }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer profile",
+  "settings": [
+    {
+      "type": "text",
+      "id": "app_proxy_path",
+      "label": "App proxy path",
+      "default": "/apps/softrae"
+    },
+    {
+      "type": "text",
+      "id": "api_base_url",
+      "label": "API base URL",
+      "default": "https://api.softrae.com"
+    }
+  ]
+}
+{% endschema %}

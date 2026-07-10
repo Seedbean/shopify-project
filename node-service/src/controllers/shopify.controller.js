@@ -156,4 +156,184 @@ async function orders(req, res, next) {
   }
 }
 
-module.exports = { install, callback, customers, orders };
+function parseDisplayName(name) {
+  const normalized = String(name || '').trim().replace(/\s+/g, ' ');
+
+  if (!normalized) {
+    return { firstName: '', lastName: '' };
+  }
+
+  const parts = normalized.split(' ');
+  if (parts.length === 1) {
+    return { firstName: parts[0], lastName: '' };
+  }
+
+  return {
+    firstName: parts.slice(0, -1).join(' '),
+    lastName: parts[parts.length - 1]
+  };
+}
+
+function assertCustomerId(customerId) {
+  const id = Number(customerId);
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    const error = new Error('Invalid Shopify customer id');
+    error.status = 400;
+    throw error;
+  }
+
+  return id;
+}
+
+function normalizeEmail(email) {
+  const normalized = String(email || '').trim().toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized) ? normalized : null;
+}
+
+function cleanString(value) {
+  const normalized = String(value || '').trim();
+  return normalized || null;
+}
+
+function buildAddressPayload(address = {}) {
+  return {
+    first_name: cleanString(address.firstName),
+    last_name: cleanString(address.lastName),
+    company: cleanString(address.company),
+    address1: cleanString(address.address1),
+    address2: cleanString(address.address2),
+    city: cleanString(address.city),
+    province: cleanString(address.province),
+    country: cleanString(address.country),
+    zip: cleanString(address.zip),
+    phone: cleanString(address.phone)
+  };
+}
+
+function extractShopifyErrors(data) {
+  const errors = data && data.errors;
+
+  if (!errors) {
+    return null;
+  }
+
+  if (typeof errors === 'string') {
+    return errors;
+  }
+
+  if (Array.isArray(errors)) {
+    return errors.join(', ');
+  }
+
+  if (typeof errors === 'object') {
+    return Object.entries(errors)
+      .map(([field, messages]) => `${field}: ${Array.isArray(messages) ? messages.join(', ') : messages}`)
+      .join('; ');
+  }
+
+  return null;
+}
+
+async function updateCustomerProfile(req, res, next) {
+  try {
+    const proxyContext = req.shopifyAppProxy || null;
+    const shop = proxyContext ? proxyContext.shop : req.body.shop;
+    const customerId = assertCustomerId(proxyContext ? proxyContext.customerId : req.body.customerId);
+    const parsedName = parseDisplayName(req.body.name);
+    const firstName = cleanString(req.body.firstName) || parsedName.firstName;
+    const lastName = cleanString(req.body.lastName) || parsedName.lastName;
+    const email = normalizeEmail(req.body.email);
+    const addressPayload = buildAddressPayload(req.body.address);
+    const hasAddress = Object.values(addressPayload).some(Boolean);
+    const addressId = req.body.addressId ? Number(req.body.addressId) : null;
+    const makeDefault = Boolean(req.body.defaultAddress);
+
+    if (!firstName && !lastName && !email && !hasAddress) {
+      return res.fail('No profile fields to update', 400, 400);
+    }
+
+    let customerData = null;
+    let addressData = null;
+
+    if (firstName || lastName || email) {
+      const payload = {
+        customer: {
+          id: customerId,
+          ...(firstName ? { first_name: firstName } : {}),
+          ...(lastName ? { last_name: lastName } : {}),
+          ...(email ? { email } : {})
+        }
+      };
+
+      customerData = await shopifyRequest(
+        shop,
+        `/customers/${customerId}.json`,
+        {
+          method: 'PUT',
+          body: payload
+        }
+      );
+    }
+
+    if (hasAddress) {
+      if (!addressPayload.address1 || !addressPayload.city || !addressPayload.country || !addressPayload.zip) {
+        return res.fail('Address line 1, city, country, and ZIP/postal code are required', 400, 400);
+      }
+
+      if (addressId && Number.isSafeInteger(addressId) && addressId > 0) {
+        addressData = await shopifyRequest(
+          shop,
+          `/customers/${customerId}/addresses/${addressId}.json`,
+          {
+            method: 'PUT',
+            body: {
+              address: {
+                id: addressId,
+                ...addressPayload
+              }
+            }
+          }
+        );
+      } else {
+        addressData = await shopifyRequest(
+          shop,
+          `/customers/${customerId}/addresses.json`,
+          {
+            method: 'POST',
+            body: {
+              address: addressPayload
+            }
+          }
+        );
+      }
+
+      const savedAddress = addressData ? addressData.customer_address || addressData.address : null;
+      if (makeDefault && savedAddress && savedAddress.id) {
+        addressData = await shopifyRequest(
+          shop,
+          `/customers/${customerId}/addresses/${savedAddress.id}/default.json`,
+          { method: 'PUT' }
+        );
+      }
+    }
+
+    return res.success({
+      customer: customerData ? customerData.customer : null,
+      address: addressData ? addressData.customer_address || addressData.address : null
+    }, 'Shopify customer profile updated');
+  } catch (err) {
+    if (err.status === 422 && err.data) {
+      return res.fail(extractShopifyErrors(err.data) || 'Shopify profile validation failed', 422, 422, err.data);
+    }
+
+    return next(err);
+  }
+}
+
+module.exports = {
+  install,
+  callback,
+  customers,
+  orders,
+  updateCustomerProfile
+};

@@ -1,0 +1,117 @@
+{{ 'customer-profile.css' | asset_url | stylesheet_tag }}
+
+<section class="customer-profile section">
+  <div class="customer-profile__shell">
+    <aside class="customer-profile__sidebar">
+      <a class="customer-profile__brand" href="{{ routes.root_url }}">SoftRae</a>
+
+      <nav class="customer-profile__nav" aria-label="Profile navigation">
+        <a class="is-active" href="/pages/profile">Profile</a>
+        <a href="#profile-orders">Orders</a>
+      </nav>
+    </aside>
+
+    <div class="customer-profile__main">
+      <header class="customer-profile__hero">
+        <div class="customer-profile__identity">
+          <div class="customer-profile__avatar" aria-hidden="true">S</div>
+          <div>
+            <p class="customer-profile__eyebrow">Softrae Account</p>
+            <h1>Softrae member</h1>
+            <p>Sign in to sync your account, points, membership, and orders.</p>
+          </div>
+        </div>
+
+        <a class="customer-profile__button" href="/account/login?return_url=%2Fpages%2Fprofile">
+          Sign in
+        </a>
+      </header>
+
+      <div class="customer-profile__stats">
+        <article>
+          <span>Points</span>
+          <strong>Coming soon</strong>
+          <p>Daily check-in and purchase rewards will appear here.</p>
+        </article>
+        <article>
+          <span>Membership</span>
+          <strong>Not active</strong>
+          <p>Your subscription status will appear here after payment integration.</p>
+        </article>
+        <article>
+          <span>Check-in</span>
+          <strong>Ready</strong>
+          <p>Check-in rewards will be connected to Softrae points.</p>
+        </article>
+      </div>
+
+      <div class="customer-profile__grid">
+        <div class="customer-profile__card">
+          <div class="customer-profile__card-header">
+            <div>
+              <p class="customer-profile__section-label">Personal profile</p>
+              <h2>Contact details</h2>
+            </div>
+            <span class="customer-profile__pill">Login required</span>
+          </div>
+
+          <dl class="customer-profile__details">
+            <div>
+              <dt>Name</dt>
+              <dd>Softrae member</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>Sign in to sync</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="customer-profile__card">
+          <div class="customer-profile__card-header">
+            <div>
+              <p class="customer-profile__section-label">Default address</p>
+              <h2>Shipping profile</h2>
+            </div>
+            <span class="customer-profile__pill">Coming soon</span>
+          </div>
+
+          <div class="customer-profile__empty">
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+            </span>
+            <p>No addresses added yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer-profile__card customer-profile__orders" id="profile-orders">
+        <div class="customer-profile__card-header">
+          <div>
+            <p class="customer-profile__section-label">Order history</p>
+            <h2>Recent orders</h2>
+          </div>
+        </div>
+
+        <div class="customer-profile__empty customer-profile__empty--wide">
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10l-.8 10.2A2 2 0 0 1 14.2 20H9.8a2 2 0 0 1-2-1.8L7 8Z"></path>
+              <path stroke-linecap="round" d="M9 8a3 3 0 0 1 6 0"></path>
+            </svg>
+          </span>
+          <p>Sign in to sync your Shopify orders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer profile"
+}
+{% endschema %}

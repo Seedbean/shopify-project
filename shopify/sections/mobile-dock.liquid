@@ -19,18 +19,16 @@
     {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when 'account' -%}
-          <shopify-account class="dock__item flex flex-col items-center justify-center gap-1d5 grow shrink-0 cursor-pointer" menu="{{ settings.customer_account_menu }}">
-            <div class="flex flex-col items-center justify-center gap-1d5" slot="signed-out-avatar">
-              {%- liquid
-                if block.settings.custom_icon != blank
-                  echo block.settings.custom_icon
-                else
-                  render 'icon-dock', icon: 'account', size: 'sm'
-                endif
-              -%}
-              <span class="text-3xs leading-none">{{ block.settings.title | escape }}</span>
-            </div>
-          </shopify-account>
+          <a class="dock__item flex flex-col items-center justify-center gap-1d5 grow shrink-0 cursor-pointer" href="/pages/profile">
+            {%- liquid
+              if block.settings.custom_icon != blank
+                echo block.settings.custom_icon
+              else
+                render 'icon-dock', icon: 'account', size: 'sm'
+              endif
+            -%}
+            <span class="text-3xs leading-none">{{ block.settings.title | escape }}</span>
+          </a>
 
         {%- when 'cart' -%}
           <a class="dock__item flex flex-col items-center justify-center gap-1d5 grow shrink-0 cursor-pointer" href="{{ routes.cart_url }}" aria-controls="CartDrawer" aria-expanded="false">

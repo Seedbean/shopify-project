@@ -5,6 +5,7 @@ const morgan = require('morgan');
 const config = require('./config');
 const db = require('./db');
 const routes = require('./routes');
+const appProxyRoute = require('./routes/appProxy.route');
 const shopifyRoute = require('./routes/shopify.route');
 const responseWrapper = require('./middlewares/responseWrapper');
 const { notFoundHandler, errorHandler } = require('./middlewares/errorHandler');
@@ -22,6 +23,7 @@ app.use(responseWrapper);
 
 // 业务路由，统一挂载 /api 前缀
 app.use('/api', routes);
+app.use('/app-proxy', appProxyRoute);
 app.use('/shopify', shopifyRoute);
 
 // 404 与全局异常处理，须在所有路由之后注册
