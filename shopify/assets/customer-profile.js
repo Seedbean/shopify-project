@@ -3,15 +3,32 @@
   const shell = document.querySelector('[data-profile-root]');
   if (!root || !shell) return;
 
+  const syncModalState = () => {
+    const hasOpenModal = Boolean(root.querySelector('[data-profile-form]:not([hidden])'));
+    root.toggleAttribute('data-profile-modal-open', hasOpenModal);
+  };
+
   const setEditing = (key, editing) => {
     const view = root.querySelector(`[data-profile-view="${key}"]`);
     const form = root.querySelector(`[data-profile-form="${key}"]`);
     const note = root.querySelector(`[data-profile-note="${key}"]`);
 
-    if (!view || !form) return;
-    view.hidden = editing;
+    if (!form) return;
+
+    root.querySelectorAll('[data-profile-form]').forEach((profileForm) => {
+      if (profileForm !== form) {
+        profileForm.hidden = true;
+      }
+    });
+
+    if (view) view.hidden = false;
     form.hidden = !editing;
+    syncModalState();
     if (note) note.hidden = true;
+
+    if (editing && typeof form.scrollTo === 'function') {
+      form.scrollTo({ top: 0 });
+    }
   };
 
   const setNote = (key, message, isError = false) => {
@@ -241,6 +258,15 @@
     }
   });
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    const openForm = root.querySelector('[data-profile-form]:not([hidden])');
+    if (openForm) {
+      setEditing(openForm.dataset.profileForm, false);
+    }
+  });
+
   root.addEventListener('change', (event) => {
     if (event.target.matches('[name="defaultAddress"]')) {
       setNote('address', event.target.checked
@@ -325,6 +351,7 @@
         }
 
         setNote(key, 'Saved successfully. Refreshing addresses...');
+        setEditing(key, false);
         window.setTimeout(() => window.location.reload(), 500);
         return;
       }

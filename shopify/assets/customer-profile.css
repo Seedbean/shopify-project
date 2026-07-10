@@ -1,4 +1,5 @@
 .customer-profile {
+  position: relative;
   padding: clamp(18px, 2.4vw, 36px) 0 clamp(40px, 5vw, 76px);
   background:
     radial-gradient(circle at 78% 0%, rgba(255, 216, 224, 0.7), transparent 30%),
@@ -319,17 +320,39 @@
 
 .customer-profile__address-list {
   display: grid;
-  gap: 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff9fb;
 }
 
 .customer-profile__address-item {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
   padding: 16px;
-  border-radius: 8px;
   background: #fff9fb;
+}
+
+.customer-profile__address-item + .customer-profile__address-item {
+  border-top: 1px solid rgba(232, 174, 184, 0.38);
+}
+
+.customer-profile__address-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: #fff1f5;
+  color: #1f1a1b;
+}
+
+.customer-profile__address-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .customer-profile__address-item strong {
@@ -353,9 +376,23 @@
 }
 
 .customer-profile__address-item p {
-  margin-top: 8px;
+  margin-top: 4px;
   color: rgba(31, 26, 27, 0.62);
-  line-height: 1.55;
+  line-height: 1.35;
+  overflow: visible;
+  white-space: normal;
+}
+
+.customer-profile__address-item .customer-profile__mini-button {
+  min-width: 42px;
+  padding: 0 12px;
+}
+
+.customer-profile__address-chevron {
+  display: none;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .customer-profile__stats {
@@ -610,5 +647,23 @@
 
   .customer-profile__details dd {
     text-align: left;
+  }
+
+  .customer-profile__address-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    flex-direction: row;
+  }
+
+  .customer-profile__address-item p {
+    white-space: normal;
+  }
+
+  .customer-profile__address-edit-text {
+    display: none;
+  }
+
+  .customer-profile__address-chevron {
+    display: inline;
   }
 }

@@ -114,7 +114,16 @@
             </div>
           </dl>
 
-          <form class="customer-profile__form" data-profile-form="contact" hidden>
+          <form class="customer-profile__form softrae-modal" data-profile-form="contact" hidden>
+            <div class="softrae-modal__header">
+              <div>
+                <p class="customer-profile__section-label">Personal profile</p>
+                <h3 class="softrae-modal__title">Edit contact details</h3>
+              </div>
+              <button class="softrae-modal__close" type="button" aria-label="Close" data-profile-cancel="contact">
+                &times;
+              </button>
+            </div>
             <div class="customer-profile__form-grid">
               <label>
                 <span>First name</span>
@@ -153,6 +162,12 @@
             {%- if customer.addresses.size > 0 -%}
               {%- for address in customer.addresses -%}
                 <article class="customer-profile__address-item">
+                  <span class="customer-profile__address-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"></path>
+                      <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                  </span>
                   <div>
                     <strong>
                       {{ address.first_name }} {{ address.last_name }}
@@ -160,7 +175,29 @@
                         <span>Default</span>
                       {%- endif -%}
                     </strong>
-                    <p>{{ address | format_address }}</p>
+                    <p>
+                      {%- if address.company != blank -%}
+                        {{ address.company }}{% if address.address1 != blank or address.address2 != blank or address.city != blank or address.province != blank or address.zip != blank or address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.address1 != blank -%}
+                        {{ address.address1 }}{% if address.address2 != blank or address.city != blank or address.province != blank or address.zip != blank or address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.address2 != blank -%}
+                        {{ address.address2 }}{% if address.city != blank or address.province != blank or address.zip != blank or address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.city != blank -%}
+                        {{ address.city }}{% if address.province != blank %} {% elsif address.zip != blank or address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.province != blank -%}
+                        {{ address.province }}{% if address.zip != blank %} {% elsif address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.zip != blank -%}
+                        {{ address.zip }}{% if address.country != blank %}, {% endif %}
+                      {%- endif -%}
+                      {%- if address.country != blank -%}
+                        {{ address.country }}
+                      {%- endif -%}
+                    </p>
                   </div>
                   <button
                     class="customer-profile__mini-button"
@@ -179,7 +216,8 @@
                     data-address-phone="{{ address.phone | escape }}"
                     data-address-default="{% if address == customer.default_address %}true{% else %}false{% endif %}"
                   >
-                    Edit
+                    <span class="customer-profile__address-edit-text">Edit</span>
+                    <span class="customer-profile__address-chevron" aria-hidden="true">&rsaquo;</span>
                   </button>
                 </article>
               {%- endfor -%}
@@ -196,7 +234,16 @@
             {%- endif -%}
           </div>
 
-          <form class="customer-profile__form" data-profile-form="address" hidden>
+          <form class="customer-profile__form softrae-modal" data-profile-form="address" hidden>
+            <div class="softrae-modal__header">
+              <div>
+                <p class="customer-profile__section-label">Shipping profile</p>
+                <h3 class="softrae-modal__title">Edit shipping address</h3>
+              </div>
+              <button class="softrae-modal__close" type="button" aria-label="Close" data-profile-cancel="address">
+                &times;
+              </button>
+            </div>
             <input type="hidden" name="addressId" value="{% if customer.default_address %}{{ customer.default_address.id }}{% endif %}">
             <div class="customer-profile__form-grid">
               <label>
